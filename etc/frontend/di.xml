@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CspManager – Storefront DI Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-csp-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Right before the CSP header is written, depending on the Inline Scripts setting:
+         the page goes to the inline script guard (by hash), or every inline script gets the nonce -->
+    <type name="Magento\Csp\Api\CspRendererInterface">
+        <plugin name="smcstylus_cspmanager_inline_script_page" type="SMCstylus\CspManager\Plugin\InlineScriptPage" sortOrder="10"/>
+        <plugin name="smcstylus_cspmanager_inline_script_nonce" type="SMCstylus\CspManager\Plugin\InlineScriptNonce" sortOrder="20"/>
+    </type>
+</config>

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CspManager – ACL Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-csp-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="SMCstylus_MainCore::root" title="SMCstylus Modules" sortOrder="800">
+                    <resource id="SMCstylus_CspManager::root" title="CSP Manager" sortOrder="220">
+                        <resource id="SMCstylus_CspManager::services" title="Services" sortOrder="10"/>
+                        <resource id="SMCstylus_CspManager::violations" title="Blocked by CSP" sortOrder="20"/>
+                        <resource id="SMCstylus_CspManager::inline_scripts" title="Inline Scripts" sortOrder="25"/>
+                        <resource id="SMCstylus_CspManager::config" title="Configuration" sortOrder="30"/>
+                        <resource id="SMCstylus_CspManager::help" title="Help" sortOrder="40"/>
+                        <resource id="SMCstylus_CspManager::about" title="About Page" sortOrder="50"/>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

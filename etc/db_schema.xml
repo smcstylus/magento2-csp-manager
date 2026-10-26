@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CspManager – Database Schema.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-csp-manager
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="smcstylus_csp_service" resource="default" engine="innodb" comment="SMCstylus CSP Manager - Services">
+        <column xsi:type="int" name="service_id" unsigned="true" nullable="false" identity="true" comment="Service ID"/>
+        <column xsi:type="varchar" name="code" length="64" nullable="false" comment="Code"/>
+        <column xsi:type="varchar" name="name" length="128" nullable="false" comment="Name"/>
+        <column xsi:type="varchar" name="category" length="32" nullable="false" default="custom" comment="Category"/>
+        <column xsi:type="text" name="description" nullable="true" comment="Description"/>
+        <column xsi:type="varchar" name="docs_url" length="512" nullable="true" comment="Vendor CSP documentation"/>
+        <column xsi:type="text" name="note" nullable="true" comment="Note"/>
+        <column xsi:type="mediumtext" name="hosts" nullable="true" comment="Allowed hosts (JSON)"/>
+        <column xsi:type="mediumtext" name="default_hosts" nullable="true" comment="Library hosts (JSON)"/>
+        <column xsi:type="smallint" name="is_preset" unsigned="true" nullable="false" default="0" comment="From the library"/>
+        <column xsi:type="smallint" name="is_enabled" unsigned="true" nullable="false" default="0" comment="Enabled"/>
+        <column xsi:type="smallint" name="update_available" unsigned="true" nullable="false" default="0" comment="Library has newer hosts"/>
+        <column xsi:type="varchar" name="store_ids" length="255" nullable="false" default="" comment="Store views, empty for all"/>
+        <column xsi:type="varchar" name="areas" length="32" nullable="false" default="frontend" comment="Areas"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="service_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_CSP_SERVICE_CODE">
+            <column name="code"/>
+        </constraint>
+    </table>
+    <table name="smcstylus_csp_violation" resource="default" engine="innodb" comment="SMCstylus CSP Manager - Blocked requests">
+        <column xsi:type="int" name="violation_id" unsigned="true" nullable="false" identity="true" comment="Violation ID"/>
+        <column xsi:type="varchar" name="directive" length="32" nullable="false" comment="Directive"/>
+        <column xsi:type="varchar" name="blocked_host" length="255" nullable="false" comment="Blocked host"/>
+        <column xsi:type="varchar" name="blocked_uri" length="512" nullable="true" comment="Last blocked URL, no query"/>
+        <column xsi:type="varchar" name="document_uri" length="512" nullable="true" comment="Last page, no query"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store view"/>
+        <column xsi:type="int" name="hits" unsigned="true" nullable="false" default="1" comment="Reports"/>
+        <column xsi:type="timestamp" name="first_seen" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="First seen"/>
+        <column xsi:type="timestamp" name="last_seen" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Last seen"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="violation_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_CSP_VIOLATION_DIRECTIVE_HOST_STORE">
+            <column name="directive"/>
+            <column name="blocked_host"/>
+            <column name="store_id"/>
+        </constraint>
+        <index referenceId="SMCSTYLUS_CSP_VIOLATION_LAST_SEEN" indexType="btree">
+            <column name="last_seen"/>
+        </index>
+    </table>
+    <table name="smcstylus_csp_inline_script" resource="default" engine="innodb" comment="SMCstylus CSP Manager - Inline scripts">
+        <column xsi:type="int" name="script_id" unsigned="true" nullable="false" identity="true" comment="Script ID"/>
+        <column xsi:type="varchar" name="hash" length="64" nullable="false" comment="SHA-256 of the code, base64"/>
+        <column xsi:type="text" name="code" nullable="true" comment="The code, cut at 4000 characters"/>
+        <column xsi:type="int" name="code_length" unsigned="true" nullable="false" default="0" comment="Code length in bytes"/>
+        <column xsi:type="varchar" name="document_uri" length="512" nullable="true" comment="First page, no query"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store view"/>
+        <column xsi:type="smallint" name="is_approved" unsigned="true" nullable="false" default="0" comment="Approved"/>
+        <column xsi:type="timestamp" name="first_seen" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="First seen"/>
+        <column xsi:type="timestamp" name="last_seen" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Last seen"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="script_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_CSP_INLINE_SCRIPT_HASH">
+            <column name="hash"/>
+        </constraint>
+    </table>
+</schema>

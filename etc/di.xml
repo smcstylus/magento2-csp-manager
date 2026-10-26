@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CspManager – DI Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-csp-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- The enabled services join Magento's own collectors, after csp_whitelist.xml;
+         the approved inline scripts of the page add their hashes; then sources another
+         source of the same directive already allows leave the header -->
+    <type name="Magento\Csp\Model\CompositePolicyCollector">
+        <arguments>
+            <argument name="collectors" xsi:type="array">
+                <item name="smcstylus_services" xsi:type="object" sortOrder="4">SMCstylus\CspManager\Model\ServicesCollector\Proxy</item>
+            </argument>
+        </arguments>
+        <plugin name="smcstylus_cspmanager_inline_script_hashes" type="SMCstylus\CspManager\Plugin\InlineScriptHashes" sortOrder="5"/>
+        <plugin name="smcstylus_cspmanager_compact_hosts" type="SMCstylus\CspManager\Plugin\CompactHosts" sortOrder="10"/>
+    </type>
+    <!-- Browsers send their CSP reports here, unless a report URI is configured already -->
+    <type name="Magento\Csp\Model\Mode\ConfigManager">
+        <plugin name="smcstylus_cspmanager_report_uri" type="SMCstylus\CspManager\Plugin\ReportUri" sortOrder="10"/>
+    </type>
+    <type name="SMCstylus\CspManager\Console\Command\ImportCommand">
+        <arguments>
+            <argument name="importer" xsi:type="object">SMCstylus\CspManager\Model\Importer\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="smcstylus_csp_import" xsi:type="object">SMCstylus\CspManager\Console\Command\ImportCommand</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,3260 @@
+[
+  {
+    "code": "clickcease",
+    "name": "ClickCease",
+    "category": "adprotection",
+    "description": "CHEQ ClickCease click-fraud detection and blocking.",
+    "docs_url": "https://support.clickcease.com/hc/en-us/articles/11197187726865-Where-to-Find-ClickCease-s-Tracking-Code",
+    "source": "community",
+    "note": "ClickCease publishes no CSP list. Hosts come from the tracking code and stat.js: the script loads from www.clickcease.com/monitor/stat.js, while the noscript pixel, stats API and session-recorder uploads go to monitor.clickcease.com.",
+    "hosts": [
+      {
+        "host": "https://www.clickcease.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://monitor.clickcease.com",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "fraudblocker",
+    "name": "Fraud Blocker",
+    "category": "adprotection",
+    "description": "Click-fraud detection and blocking for Google and Meta ads.",
+    "docs_url": "https://wordpress.org/plugins/fraud-blocker-click-fraud-protection/",
+    "source": "community",
+    "note": "Fraud Blocker publishes no CSP list. Its official WordPress plugin and fbt.js show monitor.fraudblocker.com serving the scripts, the fbt.gif noscript pixel and the fcheck/fevt/fsub beacons. A sampled (0.1%) FingerprintJS telemetry call goes to m1.openfpcdn.io; add that to connect-src only if you want to avoid CSP reports.",
+    "hosts": [
+      {
+        "host": "https://monitor.fraudblocker.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "criteo",
+    "name": "Criteo",
+    "category": "ads",
+    "description": "Criteo OneTag for retargeting and commerce media.",
+    "docs_url": "https://help.criteo.com/kb/guide/en/criteo-onetag-technical-notes-QZ3zlb5L6E/Steps/775728",
+    "source": "community",
+    "note": "Criteo publishes no CSP list. Hosts come from ld.js: static.criteo.net and dynamic.criteo.com serve the scripts, sslwidget.criteo.com takes events, and gum.criteo.com serves the sync iframe and pixels. The script's own CSP self-check whitelist is criteo.com, criteo.net, crto.in and hlserve.com. The ID5 hosts are only needed if Criteo's ID5 module is enabled for the account.",
+    "hosts": [
+      {
+        "host": "https://*.criteo.net",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://*.criteo.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://cdn.id5-sync.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://id5-sync.com",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "google_ads",
+    "name": "Google Ads",
+    "category": "ads",
+    "description": "Google Ads conversion tracking and remarketing via gtag.js/GTM.",
+    "docs_url": "https://developers.google.com/tag-platform/security/guides/csp",
+    "source": "official",
+    "note": "Remarketing and conversion beacons (pagead/1p-user-list, pagead/1p-conversion, ccm/collect) go to www.google.com and also to the visitor's country domain www.google.<TLD> (www.google.ro, www.google.fr, www.google.de, www.google.it, ...). CSP has no TLD wildcard, so add https://www.google.<TLD> to img-src and connect-src for every country each store serves. td.doubleclick.net (frame-src, used for Protected Audience/remarketing interest-group iframes) is not on Google's CSP page; it comes from observed gtag behaviour. ad.doubleclick.net also loads images (ccm/s/collect fmt=3), seen on a live store.",
+    "hosts": [
+      {
+        "host": "https://www.googletagmanager.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://www.googleadservices.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://www.google.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://googleads.g.doubleclick.net",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://pagead2.googlesyndication.com",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://ad.doubleclick.net",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://td.doubleclick.net",
+        "directives": [
+          "frame-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "linkedin_insight_tag",
+    "name": "LinkedIn Insight Tag",
+    "category": "ads",
+    "description": "LinkedIn conversion tracking, retargeting and website demographics tag.",
+    "docs_url": "https://www.linkedin.com/help/lms/answer/a425696",
+    "source": "official",
+    "note": "LinkedIn officially lists the domains to allow (snap.licdn.com, px.ads.linkedin.com, px4.ads.linkedin.com, dc.ads.linkedin.com, p.adsymptotic.com, cdn/gw.linkedin.oribi.io, sjs.bizographics.com, linkedin.com) but not the directives. The mapping here is derived from insight.min.js, which uses image, fetch and sendBeacon calls to px.ads.linkedin.com.",
+    "hosts": [
+      {
+        "host": "https://snap.licdn.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://*.ads.linkedin.com",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://www.linkedin.com",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://p.adsymptotic.com",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://cdn.linkedin.oribi.io",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://gw.linkedin.oribi.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://sjs.bizographics.com",
+        "directives": [
+          "script-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "meta_pixel",
+    "name": "Meta Pixel",
+    "category": "ads",
+    "description": "Meta (Facebook/Instagram) conversion and audience pixel.",
+    "docs_url": "https://developers.facebook.com/docs/meta-pixel/",
+    "source": "community",
+    "note": "Meta publishes no CSP list. Hosts come from fbevents.js: the script and signals config load from connect.facebook.net, with telemetry POSTs there too, and events go to www.facebook.com/tr. Large payloads are sent by a form POST from a hidden about:blank iframe, hence form-action. Only add the Conversions API Gateway host (e.g. gw.conversionsapigateway.com or your own CAPIG domain) to connect-src if you use one.",
+    "hosts": [
+      {
+        "host": "https://connect.facebook.net",
+        "directives": [
+          "script-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://www.facebook.com",
+        "directives": [
+          "img-src",
+          "connect-src",
+          "form-action"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "microsoft_ads_uet",
+    "name": "Microsoft Advertising (UET)",
+    "category": "ads",
+    "description": "Microsoft Advertising Universal Event Tracking for conversions and remarketing.",
+    "docs_url": "https://learn.microsoft.com/en-us/advertising/guides/universal-event-tracking",
+    "source": "community",
+    "note": "Microsoft publishes no UET CSP list. The hosts come from bat.js, which loads from bat.bing.com and sends hits to bat.bing.com/bat.bing.net. If the UET tag has the Clarity integration enabled, also add the Microsoft Clarity preset (bat.js then loads https://clarity.microsoft.com, script-src).",
+    "hosts": [
+      {
+        "host": "https://bat.bing.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://bat.bing.net",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "outbrain_pixel",
+    "name": "Outbrain Pixel",
+    "category": "ads",
+    "description": "Outbrain (Teads) conversion pixel for Amplify campaigns.",
+    "docs_url": "https://www.outbrain.com/help/advertisers/install-outbrain-pixel/",
+    "source": "community",
+    "note": "Outbrain publishes no CSP list. Hosts come from obtp.js: amplify.outbrain.com serves the script, and events and logs go to tr.outbrain.com via image, fetch and sendBeacon calls. If the pixel is loaded through Teads it reports to https://p.teads.tv instead.",
+    "hosts": [
+      {
+        "host": "https://amplify.outbrain.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://tr.outbrain.com",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "pinterest_tag",
+    "name": "Pinterest Tag",
+    "category": "ads",
+    "description": "Pinterest conversion tag for ads measurement and audiences.",
+    "docs_url": "https://help.pinterest.com/en/business/article/install-the-pinterest-tag",
+    "source": "community",
+    "note": "Pinterest publishes no CSP list. Hosts come from core.js and main.*.js: the scripts load from s.pinimg.com, while ct.pinterest.com takes the events (img/fetch), serves token_create.js and loads a hidden ct.html iframe.",
+    "hosts": [
+      {
+        "host": "https://s.pinimg.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://ct.pinterest.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src",
+          "frame-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "snapchat_pixel",
+    "name": "Snapchat Pixel",
+    "category": "ads",
+    "description": "Snap Pixel for Snapchat Ads conversions and audiences.",
+    "docs_url": "https://businesshelp.snapchat.com/s/article/snap-pixel-about",
+    "source": "community",
+    "note": "Snap publishes no CSP list. Hosts come from scevent.min.js: scripts load from sc-static.net, and events, config scripts and the cookie-match iframe go to tr.snapchat.com, tr6.snapchat.com and tr-shadow.snapchat.com.",
+    "hosts": [
+      {
+        "host": "https://sc-static.net",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://*.snapchat.com",
+        "directives": [
+          "script-src",
+          "connect-src",
+          "frame-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "taboola_pixel",
+    "name": "Taboola Pixel",
+    "category": "ads",
+    "description": "Taboola (Realize) conversion and audience pixel.",
+    "docs_url": "https://developers.taboola.com/pixel/docs",
+    "source": "community",
+    "note": "Taboola publishes no CSP list. cdn.taboola.com, trc.taboola.com and trc-events.taboola.com are documented by Connexity's retailer guide and match tfa.js. pa.taboola.com is the Protected Audience joinIg iframe. The codeless event editor additionally loads code.taboola.com / ads.realizeperformance.com (script-src), but only when an admin opens it.",
+    "hosts": [
+      {
+        "host": "https://cdn.taboola.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://trc.taboola.com",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://trc-events.taboola.com",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://pa.taboola.com",
+        "directives": [
+          "frame-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "tiktok_pixel",
+    "name": "TikTok Pixel",
+    "category": "ads",
+    "description": "TikTok Ads conversion and audience pixel.",
+    "docs_url": "https://ads.tiktok.com/help/article/tiktok-pixel",
+    "source": "community",
+    "note": "TikTok publishes no CSP list. Hosts come from events.js and main.*.js: all scripts, config and events are on analytics.tiktok.com, and the IPv6 enrichment call goes to analytics-ipv6.tiktokw.us.",
+    "hosts": [
+      {
+        "host": "https://analytics.tiktok.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://analytics-ipv6.tiktokw.us",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "x_pixel",
+    "name": "X (Twitter) Pixel",
+    "category": "ads",
+    "description": "X Ads website tag (uwt.js) for conversions and audiences.",
+    "docs_url": "https://business.x.com/en/help/campaign-measurement-and-analytics/conversion-tracking-for-websites",
+    "source": "community",
+    "note": "X publishes no CSP list. Hosts come from the current uwt.js (static.ads-twitter.com, analytics.twitter.com, analytics.x.com, t.co) and agree with content-security-policy.com's X example.",
+    "hosts": [
+      {
+        "host": "https://static.ads-twitter.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://analytics.twitter.com",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://analytics.x.com",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://t.co",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "google_analytics_4",
+    "name": "Google Analytics 4",
+    "category": "analytics",
+    "description": "Google's event-based web analytics loaded through gtag.js or GTM.",
+    "docs_url": "https://developers.google.com/tag-platform/security/guides/csp",
+    "source": "official",
+    "note": "With Google Signals enabled, GA4 also beacons to https://*.google.<country-TLD> (e.g. *.google.ro, *.google.fr); CSP can't wildcard the TLD, so add each one per store in img-src and connect-src. *.analytics.google.com is technically covered by *.google.com but is listed for clarity.",
+    "hosts": [
+      {
+        "host": "https://www.googletagmanager.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://*.google-analytics.com",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://*.analytics.google.com",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://*.google.com",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://*.g.doubleclick.net",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://pagead2.googlesyndication.com",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "google_tag_manager",
+    "name": "Google Tag Manager",
+    "category": "analytics",
+    "description": "Google's tag container that loads and fires marketing and analytics tags.",
+    "docs_url": "https://developers.google.com/tag-platform/security/guides/csp",
+    "source": "official",
+    "note": "tagmanager.google.com, fonts.googleapis.com, ssl/www.gstatic.com and fonts.gstatic.com (plus data: in font-src) are only needed for GTM Preview/Debug mode. Custom HTML tags inside GTM need the CSP of whatever they load, and Google recommends a nonce on the GTM snippet instead of 'unsafe-inline'. frame-src covers the <noscript> ns.html iframe.",
+    "hosts": [
+      {
+        "host": "https://www.googletagmanager.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://www.google.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://tagmanager.google.com",
+        "directives": [
+          "script-src",
+          "style-src"
+        ]
+      },
+      {
+        "host": "https://fonts.googleapis.com",
+        "directives": [
+          "style-src"
+        ]
+      },
+      {
+        "host": "https://ssl.gstatic.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://www.gstatic.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://fonts.gstatic.com",
+        "directives": [
+          "font-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "hotjar",
+    "name": "Hotjar",
+    "category": "analytics",
+    "description": "Heatmaps, session recordings and on-site surveys (now part of Contentsquare).",
+    "docs_url": "https://help.hotjar.com/hc/en-us/articles/36820026388881-Content-Security-Policies",
+    "source": "official",
+    "note": "Hotjar's script-src and style-src also require 'unsafe-inline' (or a nonce) for the snippet and injected styles. frame-src *.hotjar.com comes from Hotjar's own @hotjar/browser README (nonce example) and is used by surveys/feedback widgets. The minimum official set is static.hotjar.com, script.hotjar.com and survey-images.hotjar.com plus the connect-src wildcards.",
+    "hosts": [
+      {
+        "host": "https://*.hotjar.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src",
+          "font-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://*.hotjar.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://*.hotjar.com",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "matomo_cloud",
+    "name": "Matomo Cloud",
+    "category": "analytics",
+    "description": "Hosted Matomo (privacy-focused web analytics) served from matomo.cloud.",
+    "docs_url": "https://matomo.org/faq/general/faq_20904/",
+    "source": "official",
+    "note": "Matomo's FAQ says to allow your Matomo URL in script-src, img-src and connect-src. On Cloud that is https://<account>.matomo.cloud (tracker) plus https://cdn.matomo.cloud (matomo.js), and both are covered by the wildcard. The default snippet is inline, so it needs a nonce or an external file. A legacy iframe opt-out also needs frame-src https://<account>.matomo.cloud. Older accounts may still use *.innocraft.cloud.",
+    "hosts": [
+      {
+        "host": "https://*.matomo.cloud",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "microsoft_clarity",
+    "name": "Microsoft Clarity",
+    "category": "analytics",
+    "description": "Free session recording and heatmap analytics from Microsoft.",
+    "docs_url": "https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-csp",
+    "source": "official",
+    "note": "Microsoft only publishes a default-src form (https://*.clarity.ms https://c.bing.com 'unsafe-inline'); the per-directive split is derived from it. Clarity load-balances across www.clarity.ms, scripts.clarity.ms and [a-z].clarity.ms, so keep the wildcard. The inline snippet needs a nonce or 'unsafe-inline'.",
+    "hosts": [
+      {
+        "host": "https://*.clarity.ms",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://c.bing.com",
+        "directives": [
+          "img-src",
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "plausible",
+    "name": "Plausible Analytics",
+    "category": "analytics",
+    "description": "Lightweight, cookieless, privacy-friendly web analytics.",
+    "docs_url": "https://plausible.io/docs/troubleshoot-integration",
+    "source": "official",
+    "note": "Only plausible.io is used: the script plus POSTs to /api/event. Self-hosted Plausible or a proxied custom domain replaces this host.",
+    "hosts": [
+      {
+        "host": "https://plausible.io",
+        "directives": [
+          "script-src",
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "yandex_metrica",
+    "name": "Yandex Metrica",
+    "category": "analytics",
+    "description": "Yandex web analytics with Webvisor session replay and click maps.",
+    "docs_url": "https://yandex.com/support/metrica/en/code/install-counter-csp",
+    "source": "official",
+    "note": "These are the hosts from Yandex's official 'general list of addresses'. frame-src and child-src need blob: in addition to https://mc.yandex.ru for Session Replay and maps. Those features also need the Yandex frame-ancestors list (metrika.yandex.ru etc.), which is outside this preset's directive set. The inline counter needs a nonce.",
+    "hosts": [
+      {
+        "host": "https://mc.yandex.ru",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src",
+          "frame-src",
+          "child-src"
+        ]
+      },
+      {
+        "host": "https://yastatic.net",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.az",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.by",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.co.il",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.com.am",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.com.ge",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.com.tr",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.ee",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.fr",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.kg",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.kz",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.lt",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.lv",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.md",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.tj",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.tm",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.yandex.uz",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.webvisor.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://mc.webvisor.org",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.ru",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.az",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.by",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.co.il",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.com.am",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.com.ge",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.com.tr",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.ee",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.fr",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.kg",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.kz",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.lt",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.lv",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.md",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.tj",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.tm",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.yandex.uz",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.webvisor.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://mc.webvisor.org",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "cloudflare_turnstile",
+    "name": "Cloudflare Turnstile",
+    "category": "captcha",
+    "description": "Cloudflare Turnstile challenge widget.",
+    "docs_url": "https://developers.cloudflare.com/turnstile/reference/content-security-policy/",
+    "source": "official",
+    "note": "Pre-clearance mode also needs connect-src 'self' (fetches to /cdn-cgi/).",
+    "hosts": [
+      {
+        "host": "https://challenges.cloudflare.com",
+        "directives": [
+          "script-src",
+          "frame-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "google_recaptcha",
+    "name": "Google reCAPTCHA",
+    "category": "captcha",
+    "description": "Google reCAPTCHA v2/v3 widget and verification.",
+    "docs_url": "https://developers.google.com/recaptcha/docs/faq",
+    "source": "official",
+    "note": "Google's FAQ scopes these to the /recaptcha/ path (paths omitted here by design). Sites using the recaptcha.net domain need https://www.recaptcha.net instead of www.google.com. Magento's own ReCaptcha modules already whitelist www.google.com and www.gstatic.com.",
+    "hosts": [
+      {
+        "host": "https://www.google.com",
+        "directives": [
+          "script-src",
+          "frame-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://www.gstatic.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://recaptcha.google.com",
+        "directives": [
+          "frame-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "hcaptcha",
+    "name": "hCaptcha",
+    "category": "captcha",
+    "description": "hCaptcha widget, challenge frames and API calls.",
+    "docs_url": "https://docs.hcaptcha.com/#content-security-policy-settings",
+    "source": "official",
+    "note": "hCaptcha explicitly says not to hardcode specific subdomains, as asset subdomains vary by time and region.",
+    "hosts": [
+      {
+        "host": "https://hcaptcha.com",
+        "directives": [
+          "script-src",
+          "frame-src",
+          "style-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "*.hcaptcha.com",
+        "directives": [
+          "script-src",
+          "frame-src",
+          "style-src",
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "cloudflare_cdnjs",
+    "name": "Cloudflare cdnjs",
+    "category": "cdn",
+    "description": "Open-source JS/CSS/font libraries served from cdnjs.",
+    "docs_url": "https://cdnjs.com/about",
+    "source": "community",
+    "note": "Single public host; allows any library on cdnjs, so pair with Subresource Integrity.",
+    "hosts": [
+      {
+        "host": "https://cdnjs.cloudflare.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "font-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "cloudflare_web_analytics",
+    "name": "Cloudflare Web Analytics",
+    "category": "cdn",
+    "description": "Cloudflare Web Analytics (Insights) beacon script and data reporting.",
+    "docs_url": "https://developers.cloudflare.com/web-analytics/faq/",
+    "source": "official",
+    "note": "connect-src cloudflareinsights.com is for manual JS-snippet installs; with automatic injection on proxied sites the beacon reports to 'self' (/cdn-cgi/rum).",
+    "hosts": [
+      {
+        "host": "https://static.cloudflareinsights.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "cloudflareinsights.com",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "jsdelivr",
+    "name": "jsDelivr",
+    "category": "cdn",
+    "description": "npm/GitHub files served from the jsDelivr CDN.",
+    "docs_url": "https://www.jsdelivr.com/documentation",
+    "source": "community",
+    "note": "Serves any npm package; pin versions and use Subresource Integrity.",
+    "hosts": [
+      {
+        "host": "https://cdn.jsdelivr.net",
+        "directives": [
+          "script-src",
+          "style-src",
+          "font-src",
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "unpkg",
+    "name": "unpkg",
+    "category": "cdn",
+    "description": "npm package files served from the unpkg CDN.",
+    "docs_url": "https://unpkg.com/",
+    "source": "community",
+    "note": "Serves any npm package; pin versions and use Subresource Integrity.",
+    "hosts": [
+      {
+        "host": "https://unpkg.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "font-src",
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "crisp",
+    "name": "Crisp",
+    "category": "chat",
+    "description": "Crisp chatbox, calls/MagicBrowse and helpdesk.",
+    "docs_url": "https://docs.crisp.chat/guides/others/whitelisting-our-systems/crisp-domain-names/",
+    "source": "official",
+    "note": "Vendor also requires style-src 'unsafe-inline', data: in img-src and worker-src blob: https://*.crisp.chat (worker-src is outside this preset's directive set).",
+    "hosts": [
+      {
+        "host": "https://*.crisp.chat",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "font-src",
+          "frame-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://*.relay.crisp.chat",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://*.relay.rescue.crisp.chat",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://*.crisp.help",
+        "directives": [
+          "frame-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "intercom",
+    "name": "Intercom",
+    "category": "chat",
+    "description": "Intercom Messenger (chat, help center, product tours).",
+    "docs_url": "https://www.intercom.com/help/en/articles/3894-using-intercom-with-content-security-policy",
+    "source": "official",
+    "note": "Includes US, EU and AU regional hosts; only your workspace region is strictly needed. Vendor also requires style-src 'unsafe-inline' and blob:/data: in img-src. frame-src mirrors the vendor's child-src list for browsers that check frame-src.",
+    "hosts": [
+      {
+        "host": "https://app.intercom.io",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://widget.intercom.io",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://js.intercomcdn.com",
+        "directives": [
+          "script-src",
+          "font-src",
+          "media-src",
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://fonts.intercomcdn.com",
+        "directives": [
+          "font-src"
+        ]
+      },
+      {
+        "host": "https://via.intercom.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://api.intercom.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://api.au.intercom.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://api.eu.intercom.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://api-ping.intercom.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://nexus-websocket-a.intercom.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://nexus-websocket-b.intercom.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://nexus-europe-websocket.intercom.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://nexus-australia-websocket.intercom.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://uploads.intercomcdn.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://uploads.intercomcdn.eu",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://uploads.au.intercomcdn.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://uploads.eu.intercomcdn.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://api-iam.intercom.io",
+        "directives": [
+          "connect-src",
+          "form-action"
+        ]
+      },
+      {
+        "host": "https://api-iam.eu.intercom.io",
+        "directives": [
+          "connect-src",
+          "form-action"
+        ]
+      },
+      {
+        "host": "https://api-iam.au.intercom.io",
+        "directives": [
+          "connect-src",
+          "form-action"
+        ]
+      },
+      {
+        "host": "https://uploads.intercomusercontent.com",
+        "directives": [
+          "connect-src",
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.intercom-messenger.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://*.intercom-messenger.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://nexus-websocket-a.intercom.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://nexus-websocket-b.intercom.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://nexus-europe-websocket.intercom.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://nexus-australia-websocket.intercom.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://intercom.help",
+        "directives": [
+          "form-action"
+        ]
+      },
+      {
+        "host": "https://intercom-sheets.com",
+        "directives": [
+          "child-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://www.intercom-reporting.com",
+        "directives": [
+          "child-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://www.youtube.com",
+        "directives": [
+          "child-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://player.vimeo.com",
+        "directives": [
+          "child-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://fast.wistia.net",
+        "directives": [
+          "child-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://downloads.intercomcdn.com",
+        "directives": [
+          "img-src",
+          "media-src"
+        ]
+      },
+      {
+        "host": "https://downloads.intercomcdn.eu",
+        "directives": [
+          "img-src",
+          "media-src"
+        ]
+      },
+      {
+        "host": "https://downloads.au.intercomcdn.com",
+        "directives": [
+          "img-src",
+          "media-src"
+        ]
+      },
+      {
+        "host": "https://static.intercomassets.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://static.intercomassets.eu",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://static.au.intercomassets.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://gifs.intercomcdn.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://video-messages.intercomcdn.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://messenger-apps.intercom.io",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://messenger-apps.eu.intercom.io",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://messenger-apps.au.intercom.io",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.intercom-attachments-1.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.intercom-attachments.eu",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.au.intercom-attachments.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.intercom-attachments-2.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.intercom-attachments-3.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.intercom-attachments-4.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.intercom-attachments-5.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.intercom-attachments-6.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.intercom-attachments-7.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.intercom-attachments-8.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.intercom-attachments-9.com",
+        "directives": [
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "jivosite",
+    "name": "JivoSite (JivoChat)",
+    "category": "chat",
+    "description": "JivoChat live chat widget.",
+    "docs_url": "https://www.jivochat.com/",
+    "source": "community",
+    "note": "No official CSP doc. Observed in a browser: code-jvs*.jivosite.com (script, css, audio, XHR), node-*.jivosite.com (long-polling/WebSocket), files.jivosite.com. Widget iframes are about:blank. RU accounts may load from jivo.ru domains instead.",
+    "hosts": [
+      {
+        "host": "https://*.jivosite.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "connect-src",
+          "img-src",
+          "font-src",
+          "media-src"
+        ]
+      },
+      {
+        "host": "wss://*.jivosite.com",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "livechat",
+    "name": "LiveChat",
+    "category": "chat",
+    "description": "LiveChat (text.com) chat widget.",
+    "docs_url": "https://www.livechat.com/help/use-livechat-with-content-security-policy/",
+    "source": "official",
+    "note": "Vendor also lists *.youtube.com and *.google.com (embedded media / rich messages) and requires style-src 'unsafe-inline' (its CSPv3 sample also uses 'unsafe-eval' in script-src).",
+    "hosts": [
+      {
+        "host": "https://*.livechatinc.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "connect-src",
+          "img-src",
+          "font-src",
+          "media-src",
+          "frame-src",
+          "child-src"
+        ]
+      },
+      {
+        "host": "https://*.livechat-static.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "media-src"
+        ]
+      },
+      {
+        "host": "https://*.livechat-files.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.files-text.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.text.com",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "smartsupp",
+    "name": "Smartsupp",
+    "category": "chat",
+    "description": "Smartsupp live chat widget.",
+    "docs_url": "https://help.smartsupp.com/en/articles/12647653",
+    "source": "official",
+    "note": "Vendor CSPv2 list also requires 'unsafe-inline' in script-src and style-src and data: in img-src.",
+    "hosts": [
+      {
+        "host": "https://*.smartsuppchat.com",
+        "directives": [
+          "script-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://*.smartsuppcdn.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "connect-src",
+          "img-src",
+          "font-src",
+          "media-src"
+        ]
+      },
+      {
+        "host": "https://*.smartsupp.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://*.smartsupp.com",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "tawk_to",
+    "name": "Tawk.to",
+    "category": "chat",
+    "description": "Tawk.to live chat widget and knowledge base.",
+    "docs_url": "https://help.tawk.to/article/why-are-images-not-showing-up-in-the-widget",
+    "source": "official",
+    "note": "",
+    "hosts": [
+      {
+        "host": "https://*.tawk.to",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src",
+          "font-src",
+          "frame-src",
+          "form-action"
+        ]
+      },
+      {
+        "host": "wss://*.tawk.to",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://cdn.jsdelivr.net",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://fonts.googleapis.com",
+        "directives": [
+          "style-src"
+        ]
+      },
+      {
+        "host": "https://fonts.gstatic.com",
+        "directives": [
+          "font-src"
+        ]
+      },
+      {
+        "host": "https://tawk.link",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://s3.amazonaws.com",
+        "directives": [
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "tidio",
+    "name": "Tidio",
+    "category": "chat",
+    "description": "Tidio live chat and chatbot widget.",
+    "docs_url": "https://developers.tidio.com/docs/widget-security-policy",
+    "source": "official",
+    "note": "Vendor also requires style-src 'unsafe-inline' and data: in img-src/font-src. widget-v4.tidiochat.com is not in Tidio's list but appears in real CSP violation reports (community).",
+    "hosts": [
+      {
+        "host": "https://code.tidio.co",
+        "directives": [
+          "script-src",
+          "img-src",
+          "media-src",
+          "font-src"
+        ]
+      },
+      {
+        "host": "https://widget-v4.tidiochat.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://socket.tidio.co",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://socket.tidio.co",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://sentry-new.tidio.co",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://uploads.tidio.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://avatars.tidiochat.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://tidio-images-messenger.s3.us-east-1.amazonaws.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://cdnjs.cloudflare.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://unpkg.com",
+        "directives": [
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "zendesk",
+    "name": "Zendesk Web Widget / Messaging",
+    "category": "chat",
+    "description": "Zendesk Web Widget (messaging and Classic/Chat) with help center and voice.",
+    "docs_url": "https://developer.zendesk.com/documentation/zendesk-web-widget-sdks/sdks/web/csp/",
+    "source": "official",
+    "note": "Zendesk lists hosts under default-src; mapped here to concrete directives. Vendor host *.ingest.*.sentry.io is not valid CSP syntax, so *.sentry.io is used. *.zopim.com / v2assets.zopim.io are only for the Classic widget (Zendesk Chat). Also needs style-src 'unsafe-inline' and blob:/data: in img-src.",
+    "hosts": [
+      {
+        "host": "https://*.zdassets.com",
+        "directives": [
+          "script-src",
+          "connect-src",
+          "frame-src",
+          "font-src",
+          "img-src",
+          "media-src"
+        ]
+      },
+      {
+        "host": "https://*.zendesk.com",
+        "directives": [
+          "script-src",
+          "connect-src",
+          "frame-src",
+          "img-src"
+        ]
+      },
+      {
+        "host": "wss://*.zendesk.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://*.smooch.io",
+        "directives": [
+          "connect-src",
+          "img-src"
+        ]
+      },
+      {
+        "host": "wss://api.smooch.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://*.zdusercontent.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.twilio.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://voice-js.roaming.twilio.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://*.sentry.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://*.zopim.com",
+        "directives": [
+          "script-src",
+          "connect-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "wss://*.zopim.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://v2assets.zopim.io",
+        "directives": [
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "cookiebot",
+    "name": "Cookiebot",
+    "category": "consent",
+    "description": "Usercentrics' Cookiebot CMP for cookie consent and auto-blocking.",
+    "docs_url": "https://support.cookiebot.com/hc/en-us/articles/360018907220",
+    "source": "official",
+    "note": "Cookiebot recommends script-src 'nonce-...' 'strict-dynamic'; the script-src hosts are for policies without strict-dynamic. With the EU CDN, replace .com with .eu (consent.cookiebot.eu, consentcdn.cookiebot.eu, imgsct.cookiebot.eu). The banner injects inline styles.",
+    "hosts": [
+      {
+        "host": "https://consent.cookiebot.com",
+        "directives": [
+          "script-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://consentcdn.cookiebot.com",
+        "directives": [
+          "script-src",
+          "connect-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://imgsct.cookiebot.com",
+        "directives": [
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "cookiescript",
+    "name": "CookieScript",
+    "category": "consent",
+    "description": "Cookie consent banner and consent management platform by CookieScript.",
+    "docs_url": "https://help.cookie-script.com/en/articles/43762-content-security-policy-problems",
+    "source": "community",
+    "note": "CookieScript's CSP article only covers a nonce or a sha256 hash for its inline styles (style-src); it publishes no host list. Hosts were taken from the live banner script: cdn.cookie-script.com (banner) and geo.cookie-script.com (geo-targeted variant), with consent logging on other cookie-script.com subdomains.",
+    "hosts": [
+      {
+        "host": "https://*.cookie-script.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "cookieyes",
+    "name": "CookieYes",
+    "category": "consent",
+    "description": "CookieYes cookie consent banner and consent log.",
+    "docs_url": "https://www.cookieyes.com/documentation/content-security-policy/",
+    "source": "official",
+    "note": "CookieYes also requires style-src 'unsafe-inline' (or a nonce).",
+    "hosts": [
+      {
+        "host": "https://cdn-cookieyes.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://*.cookieyes.com",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "didomi",
+    "name": "Didomi",
+    "category": "consent",
+    "description": "Didomi consent management platform and privacy center.",
+    "docs_url": "https://developers.didomi.io/api-and-platform/domains/reverse-proxy",
+    "source": "community",
+    "note": "Didomi publishes no CSP page. Its official domain docs state that the SDK, assets and loader come from sdk.privacy-center.org and that the API (consent events) is api.privacy-center.org; the directive mapping is derived. A custom domain or reverse proxy replaces these hosts.",
+    "hosts": [
+      {
+        "host": "https://sdk.privacy-center.org",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://api.privacy-center.org",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "iubenda",
+    "name": "iubenda",
+    "category": "consent",
+    "description": "iubenda Privacy Controls and Cookie Solution, policies and consent database.",
+    "docs_url": "https://www.iubenda.com/en/help/12260-how-to-configure-content-security-policy-to-allow-iubenda-scripts-to-execute",
+    "source": "official",
+    "note": "iubenda's sample policy also uses 'unsafe-eval' and a nonce in script-src, 'unsafe-inline' in style-src, and data: in img-src.",
+    "hosts": [
+      {
+        "host": "https://*.iubenda.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src",
+          "frame-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "onetrust",
+    "name": "OneTrust",
+    "category": "consent",
+    "description": "OneTrust Cookie Consent / CMP banner and preference center.",
+    "docs_url": "https://developer.onetrust.com/onetrust/docs/content-security-policy-cdn",
+    "source": "official",
+    "note": "OneTrust lists the domains (cdn.cookielaw.org, geolocation.onetrust.com, privacyportal.onetrust.com for consent logging) without per-directive mapping; the mapping here is derived. CookiePro customers use cookie-cdn.cookiepro.com instead of cdn.cookielaw.org. OneTrust injects inline styles, so use its nonce support in script-src/style-src.",
+    "hosts": [
+      {
+        "host": "https://cdn.cookielaw.org",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src",
+          "font-src"
+        ]
+      },
+      {
+        "host": "https://geolocation.onetrust.com",
+        "directives": [
+          "script-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://privacyportal.onetrust.com",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "usercentrics",
+    "name": "Usercentrics",
+    "category": "consent",
+    "description": "Usercentrics consent management platform (CMP v2/v3).",
+    "docs_url": "https://support.usercentrics.com/hc/en-us/articles/17272941107996-Usercentrics-CMP-and-Content-Security-Policy-CSP",
+    "source": "official",
+    "note": "frame-src is only needed for Cross-Domain Consent Sharing. V3 needs a nonce (window.ucCmpConfig.nonce or on the loader tag). V2 loader.js also needs 'unsafe-eval' and blob: in script-src. img-src also needs data:. The sandbox/draft environment uses https://*.usercentrics-sandbox.eu.",
+    "hosts": [
+      {
+        "host": "https://*.usercentrics.eu",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://*.cmp.usercentrics.eu",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src",
+          "frame-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "brevo",
+    "name": "Brevo (Sendinblue)",
+    "category": "email",
+    "description": "Brevo embedded/iframe signup forms and the Brevo tracker (sa.js).",
+    "docs_url": "https://github.com/dadolun95/magento2-brevo-sendinblue-core/blob/HEAD/etc/csp_whitelist.xml",
+    "source": "community",
+    "note": "No official Brevo CSP list. Tracker: cdn.brevo.com/js/sdk-loader.js injects sibautomation.com/sa.js, which reports to in-automate.brevo.com (both whitelisted by the dadolun Brevo Magento module). Forms: CSS/JS from sibforms.com, submissions/iframe from <id>.sibforms.com, countries.json from static.brevo.com for SMS fields. Forms with captcha also need the google_recaptcha preset.",
+    "hosts": [
+      {
+        "host": "https://cdn.brevo.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://sibautomation.com",
+        "directives": [
+          "script-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://in-automate.brevo.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://sibforms.com",
+        "directives": [
+          "script-src",
+          "style-src"
+        ]
+      },
+      {
+        "host": "*.sibforms.com",
+        "directives": [
+          "connect-src",
+          "frame-src",
+          "form-action"
+        ]
+      },
+      {
+        "host": "https://static.brevo.com",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "klaviyo",
+    "name": "Klaviyo",
+    "category": "email",
+    "description": "Klaviyo onsite JS (klaviyo.js), signup forms, tracking and reviews.",
+    "docs_url": "https://github.com/klaviyo/magento2-klaviyo/blob/HEAD/etc/csp_whitelist.xml",
+    "source": "community",
+    "note": "Klaviyo has no CSP help article; staff on the Klaviyo community recommend *.klaviyo.com. The official Magento module whitelists static, static-forms, static-tracking, fast.a, a and telemetrics.klaviyo.com. d3k81ch9hvuctc.cloudfront.net is Klaviyo's image CDN for form images. static-tracking.klaviyo.com loads DataDome bot protection, which calls api-js.datadome.co. Forms using Google Fonts also need the google_fonts preset.",
+    "hosts": [
+      {
+        "host": "*.klaviyo.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://d3k81ch9hvuctc.cloudfront.net",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://api-js.datadome.co",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "mailchimp",
+    "name": "Mailchimp",
+    "category": "email",
+    "description": "Mailchimp embedded signup forms, pop-up forms and site tracking script.",
+    "docs_url": "https://github.com/mailchimp/mc-magento2/blob/HEAD/etc/csp_whitelist.xml",
+    "source": "official",
+    "note": "Mailchimp has no public CSP article; most hosts come from the official Mailchimp for Magento 2 module's csp_whitelist.xml. Added from Mailchimp's embed code: form-action *.list-manage.com, cdn-images.mailchimp.com (embed CSS) and mcusercontent.com (uploaded form images). The classic embed also loads mc-validate.js from s3.amazonaws.com/downloads.mailchimp.com (needs script-src https://s3.amazonaws.com, which allows every S3 bucket).",
+    "hosts": [
+      {
+        "host": "chimpstatic.com",
+        "directives": [
+          "script-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://downloads.mailchimp.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://form-assets.mailchimp.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "*.list-manage.com",
+        "directives": [
+          "script-src",
+          "connect-src",
+          "form-action"
+        ]
+      },
+      {
+        "host": "https://gallery.mailchimp.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://mcusercontent.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://cdn-images.mailchimp.com",
+        "directives": [
+          "style-src"
+        ]
+      },
+      {
+        "host": "https://mcjs.prd.a.intuit.com",
+        "directives": [
+          "script-src",
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "mailerlite",
+    "name": "MailerLite",
+    "category": "email",
+    "description": "MailerLite universal script, embedded forms and pop-ups.",
+    "docs_url": "https://www.mailerlite.com/help",
+    "source": "community",
+    "note": "No official MailerLite CSP list. Uses several subdomains: assets.mailerlite.com (universal.js, universal.css, JSONP endpoints, form submit), groot.mailerlite.com (webforms.min.js), static/track/api.mailerlite.com (classic accounts). Pop-ups render in iframes whose URL comes from the API. assets.mlcdn.com and storage.mlcdn.com serve form fonts and images.",
+    "hosts": [
+      {
+        "host": "*.mailerlite.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src",
+          "frame-src",
+          "form-action"
+        ]
+      },
+      {
+        "host": "*.mlcdn.com",
+        "directives": [
+          "style-src",
+          "font-src",
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "omnisend",
+    "name": "Omnisend",
+    "category": "email",
+    "description": "Omnisend web tracking snippet, signup forms/popups and push notifications.",
+    "docs_url": "https://github.com/omnisend/magento2-plugin/blob/HEAD/etc/csp_whitelist.xml",
+    "source": "community",
+    "note": "No public Omnisend CSP article. The first three hosts come from Omnisend's official Magento 2 module. The rest are from launcher-v2.js config: wtAPIHost for identify/settings fetches, customEventsHost for event tracking, pnHost for push notifications. Forms with captcha also need the google_recaptcha preset.",
+    "hosts": [
+      {
+        "host": "https://omnisnippet1.com",
+        "directives": [
+          "script-src",
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://forms.soundestlink.com",
+        "directives": [
+          "script-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://wt.soundestlink.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://wt.omnisendlink.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://api.omnisend.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://pn.soundestlink.com",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "adobe_fonts",
+    "name": "Adobe Fonts (Typekit)",
+    "category": "media",
+    "description": "Adobe Fonts web project CSS/JS embeds and usage tracking.",
+    "docs_url": "https://helpx.adobe.com/fonts/using/content-security-policy.html",
+    "source": "official",
+    "note": "Adobe lists script-src/style-src use.typekit.net, img-src p.typekit.net and optional connect-src performance.typekit.net, and requires 'unsafe-inline' in style-src (Adobe discourages CSP). font-src use.typekit.net and style-src p.typekit.net are added because the CSS embed serves fonts from use.typekit.net/af/ and @imports p.typekit.net/p.css.",
+    "hosts": [
+      {
+        "host": "https://use.typekit.net",
+        "directives": [
+          "script-src",
+          "style-src",
+          "font-src"
+        ]
+      },
+      {
+        "host": "https://p.typekit.net",
+        "directives": [
+          "img-src",
+          "style-src"
+        ]
+      },
+      {
+        "host": "https://performance.typekit.net",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "font_awesome",
+    "name": "Font Awesome",
+    "category": "media",
+    "description": "Font Awesome Kits and the legacy use.fontawesome.com CDN.",
+    "docs_url": "https://docs.fontawesome.com/web/dig-deeper/security",
+    "source": "community",
+    "note": "Font Awesome's security doc gives no host list. Kits load from kit.fontawesome.com and pull assets from ka-f (Free) or ka-p (Pro). The SVG+JS method injects a <style> tag unless data-auto-add-css=\"false\" is set, otherwise style-src needs 'unsafe-inline'.",
+    "hosts": [
+      {
+        "host": "https://kit.fontawesome.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://ka-f.fontawesome.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "font-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://ka-p.fontawesome.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "font-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://use.fontawesome.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "font-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "google_fonts",
+    "name": "Google Fonts",
+    "category": "media",
+    "description": "Google Fonts CSS API stylesheets and font files.",
+    "docs_url": "https://developers.google.com/fonts/docs/getting_started",
+    "source": "community",
+    "note": "Google Fonts has no dedicated CSP page; the same two hosts appear in Google's official Maps CSP guide.",
+    "hosts": [
+      {
+        "host": "https://fonts.googleapis.com",
+        "directives": [
+          "style-src"
+        ]
+      },
+      {
+        "host": "https://fonts.gstatic.com",
+        "directives": [
+          "font-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "google_maps",
+    "name": "Google Maps",
+    "category": "media",
+    "description": "Google Maps JavaScript API and Maps Embed iframes.",
+    "docs_url": "https://developers.google.com/maps/documentation/javascript/content-security-policy",
+    "source": "official",
+    "note": "Google's allowlist variant also requires 'unsafe-eval' and blob: in script-src, data: in img-src, data: blob: in connect-src, 'unsafe-inline' in style-src and worker-src blob:. An embed-only iframe (google.com/maps/embed) needs just frame-src https://www.google.com.",
+    "hosts": [
+      {
+        "host": "*.googleapis.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "*.gstatic.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "*.google.com",
+        "directives": [
+          "script-src",
+          "img-src",
+          "connect-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "*.ggpht.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "*.googleusercontent.com",
+        "directives": [
+          "script-src",
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://fonts.googleapis.com",
+        "directives": [
+          "style-src"
+        ]
+      },
+      {
+        "host": "https://fonts.gstatic.com",
+        "directives": [
+          "font-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "vimeo",
+    "name": "Vimeo",
+    "category": "media",
+    "description": "Vimeo player embeds, Player.js API, oEmbed lookups and thumbnails.",
+    "docs_url": "https://developer.vimeo.com/player/sdk",
+    "source": "community",
+    "note": "No official Vimeo CSP list. script-src only for the Player SDK (player.vimeo.com/api/player.js); connect-src only for oEmbed (vimeo.com/api/oembed.json, used by PageBuilder). Magento_ProductVideo already whitelists vimeo.com, *.vimeocdn.com and player.vimeo.com.",
+    "hosts": [
+      {
+        "host": "https://player.vimeo.com",
+        "directives": [
+          "script-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://vimeo.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://i.vimeocdn.com",
+        "directives": [
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "youtube",
+    "name": "YouTube",
+    "category": "media",
+    "description": "YouTube iframe embeds, IFrame Player API and video thumbnails.",
+    "docs_url": "https://developers.google.com/youtube/iframe_api_reference",
+    "source": "community",
+    "note": "Google publishes no CSP list for YouTube. script-src is only needed for the IFrame Player API (www.youtube.com/iframe_api); i.ytimg.com only for thumbnails/facades. Magento_ProductVideo and PageBuilder already whitelist *.youtube.com, s.ytimg.com and i.ytimg.com.",
+    "hosts": [
+      {
+        "host": "https://www.youtube.com",
+        "directives": [
+          "script-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://www.youtube-nocookie.com",
+        "directives": [
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://i.ytimg.com",
+        "directives": [
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "roomvo",
+    "name": "Roomvo",
+    "category": "other",
+    "description": "Roomvo room visualizer button script and visualizer iframes.",
+    "docs_url": "https://get.roomvo.com/",
+    "source": "community",
+    "note": "No public Roomvo CSP doc. Derived from the integration script www.roomvo.com/static/scripts/b2b/common/assistant.js: serverUrl is https://www.roomvo.com for product-mapping/visitor/event fetches, visualizer/measure iframes and background images. The script also sets inline styles.",
+    "hosts": [
+      {
+        "host": "https://www.roomvo.com",
+        "directives": [
+          "script-src",
+          "connect-src",
+          "frame-src",
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "sentry",
+    "name": "Sentry",
+    "category": "other",
+    "description": "Sentry browser SDK (Loader Script/CDN bundles) and event ingestion.",
+    "docs_url": "https://docs.sentry.io/platforms/javascript/install/loader/",
+    "source": "official",
+    "note": "*.sentry.io covers oXXX.ingest.sentry.io and regional ingest.us/ingest.de hosts. Self-hosted Sentry or a tunnel needs your DSN host instead. Session Replay needs worker-src blob: (or a self-hosted worker).",
+    "hosts": [
+      {
+        "host": "https://browser.sentry-cdn.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://js.sentry-cdn.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "*.sentry.io",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "vwo",
+    "name": "VWO",
+    "category": "other",
+    "description": "VWO SmartCode, testing library, tracking and visual editor/preview.",
+    "docs_url": "https://help.wingify.com/hc/en-us/articles/58822043671449-How-to-Whitelist-Wingify-in-Your-Website-s-Content-Security-Policy-CSP",
+    "source": "community",
+    "note": "VWO's CSP article (now help.wingify.com) shows its rule list only inside the logged-in app, so it couldn't be read. Hosts come from the current SmartCode (dev.visualwebsiteoptimizer.com/j.php, edge.wingify.net/j.php and ee.gif, rec01-us01.wingify.net) and the app/editor domains. VWO says its rules need 'unsafe-inline' and 'unsafe-eval' in script-src, 'unsafe-inline' in style-src and worker-src blob:.",
+    "hosts": [
+      {
+        "host": "*.visualwebsiteoptimizer.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "*.wingify.net",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://app.vwo.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://app.wingify.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src",
+          "frame-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "adyen",
+    "name": "Adyen",
+    "category": "payments",
+    "description": "Adyen Web Drop-in / Components, hosted checkout and 3D Secure 2.",
+    "docs_url": "https://docs.adyen.com/development-resources/pci-dss-compliance-guide/script-security",
+    "source": "official",
+    "note": "Adyen officially recommends frame-src *, img-src *, connect-src * and form-action * because native 3DS2 challenge/ACS URLs are issuer hosts that Adyen does not list. Wallets need their own hosts (pay.google.com, applepay.cdn-apple.com, *.paypal.com, *.payments-amazon.com; Click to Pay: *.visa.com, *.mastercard.com; Cash App: *.cash.app + font cash-f.squarecdn.com).",
+    "hosts": [
+      {
+        "host": "https://*.adyen.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src",
+          "frame-src",
+          "form-action"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "apple_pay",
+    "name": "Apple Pay",
+    "category": "payments",
+    "description": "Apple Pay on the web (Apple Pay JS / Payment Request, plus the Apple Pay JS SDK button).",
+    "docs_url": "https://developer.apple.com/documentation/applepayontheweb",
+    "source": "community",
+    "note": "ApplePaySession in Safari is native and needs no CSP host; merchant validation is server-to-server. applepay.cdn-apple.com serves the Apple Pay JS SDK (apple-pay-sdk.js) for the official button and Apple Pay in non-Safari browsers; it is listed in Adyen's and Mollie's official CSP lists.",
+    "hosts": [
+      {
+        "host": "https://applepay.cdn-apple.com",
+        "directives": [
+          "script-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "euplatesc",
+    "name": "EuPlătesc",
+    "category": "payments",
+    "description": "EuPlătesc hosted card payment page, Romania.",
+    "docs_url": "https://www.euplatesc.ro/",
+    "source": "community",
+    "note": "No official CSP doc; checkout auto-submits a form POST to https://secure.euplatesc.ro/tdsprocess/tranzactd.php (per public module code). frame-src only needed if the payment page is embedded.",
+    "hosts": [
+      {
+        "host": "https://secure.euplatesc.ro",
+        "directives": [
+          "form-action",
+          "frame-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "google_pay",
+    "name": "Google Pay",
+    "category": "payments",
+    "description": "Google Pay API for web (pay.js button and payment sheet).",
+    "docs_url": "https://developers.google.com/pay/api/web/guides/tutorial",
+    "source": "community",
+    "note": "Google publishes no CSP list; pay.google.com in script-src is confirmed by Adyen's and Mollie's official CSP lists. The payment sheet opens a popup, so Cross-Origin-Opener-Policy must be same-origin-allow-popups (not same-origin).",
+    "hosts": [
+      {
+        "host": "https://pay.google.com",
+        "directives": [
+          "script-src",
+          "frame-src",
+          "connect-src",
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "klarna",
+    "name": "Klarna",
+    "category": "payments",
+    "description": "Klarna Payments, Web SDK, Express Checkout and On-site Messaging.",
+    "docs_url": "https://docs.klarna.com/klarna-payments/integrate-with-klarna-payments/step-2-check-out/",
+    "source": "official",
+    "note": "Vendor also requires style-src 'unsafe-inline' and data: in img-src. *.klarnaservices.com is only for the legacy On-site Messaging library (osm.klarnaservices.com/lib.js), not in Klarna's current list.",
+    "hosts": [
+      {
+        "host": "https://x.klarnacdn.net",
+        "directives": [
+          "script-src",
+          "style-src",
+          "font-src",
+          "connect-src",
+          "frame-src",
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://js.klarna.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://*.klarna.com",
+        "directives": [
+          "connect-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://*.klarnaevt.com",
+        "directives": [
+          "connect-src",
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://*.klarnaservices.com",
+        "directives": [
+          "script-src",
+          "connect-src",
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "mollie",
+    "name": "Mollie",
+    "category": "payments",
+    "description": "Mollie Components (embedded card fields) and hosted checkout.",
+    "docs_url": "https://docs.mollie.com/components/overview",
+    "source": "official",
+    "note": "Vendor also requires style-src 'unsafe-inline'. www.mollie.com (payment-method icons) comes from Mollie's Magento 2 csp_whitelist.xml. Hosted checkout is a top-level redirect and needs no CSP entry.",
+    "hosts": [
+      {
+        "host": "https://js.mollie.com",
+        "directives": [
+          "script-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://www.mollie.com",
+        "directives": [
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "netopia",
+    "name": "Netopia Payments",
+    "category": "payments",
+    "description": "NETOPIA Payments (mobilPay) hosted card payment page, Romania.",
+    "docs_url": "https://doc.netopia-payments.com/docs/payment-api/v2.x/intro",
+    "source": "community",
+    "note": "No official CSP doc; hosts from Netopia's integration docs (v1 auto-submitted form POST to secure.mobilpay.ro; v2 API live secure.mobilpay.ro/pay, sandbox secure.sandbox.netopia-payments.com). v2 3DS verify-auth posts to the issuer ACS URL returned by the API, which may need extra form-action hosts. Sandbox hosts can be dropped in production.",
+    "hosts": [
+      {
+        "host": "https://secure.mobilpay.ro",
+        "directives": [
+          "form-action",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://sandboxsecure.mobilpay.ro",
+        "directives": [
+          "form-action",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://secure.netopia-payments.com",
+        "directives": [
+          "form-action",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://secure.sandbox.netopia-payments.com",
+        "directives": [
+          "form-action",
+          "frame-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "payu",
+    "name": "PayU",
+    "category": "payments",
+    "description": "PayU Romania (LiveUpdate / API v4) and PayU Europe Secure Form / hosted checkout.",
+    "docs_url": "https://developers.payu.com/europe/docs/checkout/secure-form/",
+    "source": "community",
+    "note": "No official CSP doc; hosts from PayU integration docs: Romania LiveUpdate form POST to secure.payu.ro/order/lu.php; Europe JS SDK/Secure Form iframes and 3DS proxy on secure.payu.com (sandbox secure.snd.payu.com). Issuer 3DS pages may require extra frame-src/form-action hosts.",
+    "hosts": [
+      {
+        "host": "https://secure.payu.ro",
+        "directives": [
+          "form-action",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://secure.payu.com",
+        "directives": [
+          "script-src",
+          "frame-src",
+          "connect-src",
+          "form-action"
+        ]
+      },
+      {
+        "host": "https://secure.snd.payu.com",
+        "directives": [
+          "script-src",
+          "frame-src",
+          "connect-src",
+          "form-action"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "stripe",
+    "name": "Stripe",
+    "category": "payments",
+    "description": "Stripe.js / Elements / Payment Element, Checkout, Link and 3D Secure.",
+    "docs_url": "https://docs.stripe.com/security/guide#content-security-policy",
+    "source": "official",
+    "note": "maps.googleapis.com only for the Address Element autocomplete; link.com hosts only if Link is enabled; hooks.stripe.com is required for 3DS/redirect payment methods.",
+    "hosts": [
+      {
+        "host": "https://js.stripe.com",
+        "directives": [
+          "script-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://*.js.stripe.com",
+        "directives": [
+          "script-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://api.stripe.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://hooks.stripe.com",
+        "directives": [
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://checkout.stripe.com",
+        "directives": [
+          "script-src",
+          "connect-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://*.stripe.com",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://link.com",
+        "directives": [
+          "frame-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://*.link.com",
+        "directives": [
+          "frame-src",
+          "connect-src",
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://maps.googleapis.com",
+        "directives": [
+          "script-src",
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "ekomi",
+    "name": "eKomi",
+    "category": "reviews",
+    "description": "eKomi Smart Widgets (review stars, seals, sliders) and legacy integration script.",
+    "docs_url": "https://ekomi01.atlassian.net/wiki/spaces/KB/pages/1066238187/Complete+API+Documentation",
+    "source": "community",
+    "note": "No official CSP list; derived from eKomi's widget snippet (widgets.ekomi.com server + sw-assets.ekomiapps.de/static_resources/widget.js) and legacy connect.ekomi.de integration script. Verify with report-only first.",
+    "hosts": [
+      {
+        "host": "https://sw-assets.ekomiapps.de",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "font-src"
+        ]
+      },
+      {
+        "host": "https://widgets.ekomi.com",
+        "directives": [
+          "script-src",
+          "connect-src",
+          "img-src",
+          "style-src"
+        ]
+      },
+      {
+        "host": "https://connect.ekomi.de",
+        "directives": [
+          "script-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "feefo",
+    "name": "Feefo",
+    "category": "reviews",
+    "description": "Feefo review widgets, product stars and video reviews.",
+    "docs_url": "https://help.feefo.com/knowledge-base/content-security-policies",
+    "source": "official",
+    "note": "Feefo also requires 'unsafe-eval' and 'unsafe-inline' in script-src and data: in img-src/font-src.",
+    "hosts": [
+      {
+        "host": "https://*.feefo.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "connect-src",
+          "img-src",
+          "font-src",
+          "media-src"
+        ]
+      },
+      {
+        "host": "https://*.vzaar.com",
+        "directives": [
+          "img-src",
+          "media-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "google_customer_reviews",
+    "name": "Google Customer Reviews",
+    "category": "reviews",
+    "description": "Google Customer Reviews survey opt-in and seller-rating badge.",
+    "docs_url": "https://support.google.com/merchants/answer/7105655",
+    "source": "community",
+    "note": "Google publishes no CSP list; verified in a browser: platform.js from apis.google.com renders the badge and opt-in as iframes from www.google.com/shopping/.",
+    "hosts": [
+      {
+        "host": "https://apis.google.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://www.google.com",
+        "directives": [
+          "frame-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "trusted_shops",
+    "name": "Trusted Shops",
+    "category": "reviews",
+    "description": "Trusted Shops Trustbadge, review collection and eTrusted review widgets.",
+    "docs_url": "https://help.etrusted.com/hc/en-gb/articles/23970864218770-How-do-I-adjust-my-Content-Security-Policy-after-integrating-the-Trustbadge",
+    "source": "official",
+    "note": "Vendor also requires data: in img-src/font-src and 'unsafe-inline' in style-src (script-src only when Trustbadge is injected by a consent manager). *.etrusted.com in script-src covers the eTrusted widget loader integrations.etrusted.com/applications/widget.js/v2.",
+    "hosts": [
+      {
+        "host": "https://*.trustedshops.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "font-src",
+          "connect-src",
+          "frame-src"
+        ]
+      },
+      {
+        "host": "https://*.etrusted.com",
+        "directives": [
+          "script-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://*.trustbadge.com",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "trustpilot",
+    "name": "Trustpilot",
+    "category": "reviews",
+    "description": "Trustpilot TrustBox review widgets and the Automatic Feedback Service invitation script.",
+    "docs_url": "https://github.com/trustpilot/plugin-magento2/blob/master/etc/csp_whitelist.xml",
+    "source": "official",
+    "note": "Trustpilot has no CSP help article; hosts come from Trustpilot's own Magento 2 module csp_whitelist.xml. connect-src added for invitejs.trustpilot.com -> invitations-api.trustpilot.com (invitation script).",
+    "hosts": [
+      {
+        "host": "https://*.trustpilot.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "frame-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://fonts.gstatic.com",
+        "directives": [
+          "font-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "yotpo",
+    "name": "Yotpo",
+    "category": "reviews",
+    "description": "Yotpo reviews widgets, star ratings and review forms.",
+    "docs_url": "https://github.com/YotpoLtd/magento2-module-yotpo-reviews/blob/master/etc/csp_whitelist.xml",
+    "source": "official",
+    "note": "From Yotpo's own Magento 2 module csp_whitelist.xml. Yotpo Loyalty additionally needs yotpo.com and *.swellrewards.com (same directives).",
+    "hosts": [
+      {
+        "host": "https://*.yotpo.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src",
+          "font-src",
+          "frame-src",
+          "form-action"
+        ]
+      },
+      {
+        "host": "https://fonts.googleapis.com",
+        "directives": [
+          "style-src"
+        ]
+      },
+      {
+        "host": "https://fonts.gstatic.com",
+        "directives": [
+          "font-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "algolia",
+    "name": "Algolia",
+    "category": "search",
+    "description": "Algolia search and Insights API calls (InstantSearch/Autocomplete).",
+    "docs_url": "https://support.algolia.com/hc/en-us/articles/8947249849873-How-do-I-fix-Content-Security-Policy-CSP-errors-on-my-site",
+    "source": "official",
+    "note": "Algolia documents connect-src *.algolia.net *.algolianet.com *.algolia.io, plus *.algolia.com (script/connect) and cdn.jsdelivr.net for Algolia Experiences. Libraries loaded from a CDN also need the jsdelivr preset. The official Magento module whitelists the same connect-src hosts.",
+    "hosts": [
+      {
+        "host": "*.algolia.net",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "*.algolianet.com",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "*.algolia.io",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "*.algolia.com",
+        "directives": [
+          "script-src",
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "doofinder",
+    "name": "Doofinder",
+    "category": "search",
+    "description": "Doofinder search layer script, assets, search API and live updates.",
+    "docs_url": "https://github.com/doofinder/doofinder-magento2/blob/HEAD/Doofinder/Feed/etc/csp_whitelist.xml",
+    "source": "official",
+    "note": "Taken from Doofinder's official Magento 2 module. Doofinder support only names cdn.doofinder.com (https://support.doofinder.com/troubleshooting-articles/search-layer-not-showing); the layer also uses region subdomains such as eu1-search.doofinder.com.",
+    "hosts": [
+      {
+        "host": "*.doofinder.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src"
+        ]
+      },
+      {
+        "host": "wss://*.doofinder.com",
+        "directives": [
+          "connect-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "klevu",
+    "name": "Klevu",
+    "category": "search",
+    "description": "Klevu Smart Search JS library, search API and analytics.",
+    "docs_url": "https://github.com/klevu/productsearch/blob/HEAD/etc/csp_whitelist.xml",
+    "source": "official",
+    "note": "Klevu has no public CSP article; hosts are from Klevu's official Magento 2 module (covers js.klevu.com, stats.klevu.com and the *.ksearchnet.com search clusters).",
+    "hosts": [
+      {
+        "host": "*.klevu.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src",
+          "font-src"
+        ]
+      },
+      {
+        "host": "*.ksearchnet.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src",
+          "font-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "nosto",
+    "name": "Nosto",
+    "category": "search",
+    "description": "Nosto personalization script, recommendations, search and popups.",
+    "docs_url": "https://github.com/Nosto/nosto-magento2/blob/HEAD/etc/csp_whitelist.xml",
+    "source": "official",
+    "note": "*.nosto.com comes from Nosto's official Magento 2 module, which also whitelists *.nos.to (Nosto dev/staging, left out here). assetscdn.stackla.com is only for Nosto UGC (ex-Stackla) widgets, per Nosto's help article 8952383.",
+    "hosts": [
+      {
+        "host": "*.nosto.com",
+        "directives": [
+          "script-src",
+          "style-src",
+          "img-src",
+          "connect-src",
+          "frame-src",
+          "form-action"
+        ]
+      },
+      {
+        "host": "https://assetscdn.stackla.com",
+        "directives": [
+          "script-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "cargus_ship_go",
+    "name": "Cargus Ship & Go map",
+    "category": "shipping",
+    "description": "Cargus PUDO widget (Leaflet) for selecting Ship & Go points and lockers.",
+    "docs_url": "https://gitlab.com/cargus/cargus-modules/js-pudo-widget",
+    "source": "community",
+    "note": "No vendor CSP doc. Derived from the widget bundled in Cargus' official WooCommerce plugin: JS/CSS are self-hosted and the points data endpoint is the shop's own backend; externally it loads OSM tiles, Nominatim address search and point photos from media.cargus.ro. The standalone widget demo page additionally uses cdn.jsdelivr.net (Bootstrap CSS) and Google Fonts.",
+    "hosts": [
+      {
+        "host": "*.tile.openstreetmap.org",
+        "directives": [
+          "img-src"
+        ]
+      },
+      {
+        "host": "https://nominatim.openstreetmap.org",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "https://media.cargus.ro",
+        "directives": [
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "fancourier_fanbox",
+    "name": "FAN Courier FANbox map",
+    "category": "shipping",
+    "description": "FAN Courier map-fanbox-points library (React + Leaflet) for choosing FANbox lockers and pickup points.",
+    "docs_url": "https://www.npmjs.com/package/map-fanbox-points",
+    "source": "community",
+    "note": "No vendor CSP doc. The npm package is published by a fancourier.ro maintainer; its README loads the UMD build from unpkg.com (not needed if self-hosted). Hosts taken from the bundle: points fetched from api.fancourier.ro, OpenStreetMap tiles from {s}.tile.openstreetmap.org. The bundle injects inline styles (MUI/emotion), so style-src may also need 'unsafe-inline'.",
+    "hosts": [
+      {
+        "host": "https://unpkg.com",
+        "directives": [
+          "script-src"
+        ]
+      },
+      {
+        "host": "https://api.fancourier.ro",
+        "directives": [
+          "connect-src"
+        ]
+      },
+      {
+        "host": "*.tile.openstreetmap.org",
+        "directives": [
+          "img-src"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "sameday_easybox",
+    "name": "Sameday easybox locker map",
+    "category": "shipping",
+    "description": "Sameday Locker Plugin SDK that opens the easybox locker map in an iframe at checkout.",
+    "docs_url": "https://github.com/sameday-courier/magento-2-plugin",
+    "source": "community",
+    "note": "No vendor CSP doc. Derived from the official Sameday Magento 2 plugin (requirejs loads cdn.sameday.ro/locker-plugin/lockerpluginsdk.js) and the SDK itself, which injects its CSS from cdn.sameday.ro and renders the map in an iframe from lockerplugin.sameday.ro (communication via postMessage).",
+    "hosts": [
+      {
+        "host": "https://cdn.sameday.ro",
+        "directives": [
+          "script-src",
+          "style-src"
+        ]
+      },
+      {
+        "host": "https://lockerplugin.sameday.ro",
+        "directives": [
+          "frame-src"
+        ]
+      }
+    ]
+  }
+]

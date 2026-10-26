@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CspManager – Default Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-csp-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <smc_csp_manager>
+            <general>
+                <enabled>1</enabled>
+                <inline_scripts>hash</inline_scripts>
+                <compact_hosts>1</compact_hosts>
+            </general>
+            <reports>
+                <enabled>1</enabled>
+                <retention_days>30</retention_days>
+                <max_per_minute>60</max_per_minute>
+            </reports>
+        </smc_csp_manager>
+    </default>
+</config>

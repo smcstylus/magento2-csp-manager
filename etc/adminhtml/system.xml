@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CspManager – System Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-csp-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="smc_csp_manager" translate="label" sortOrder="220" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>CSP Manager</label>
+            <tab>smcstylus</tab>
+            <resource>SMCstylus_CspManager::config</resource>
+            <group id="general" translate="label comment" sortOrder="10" showInDefault="1">
+                <label>General</label>
+                <comment><![CDATA[Whether the policy blocks or only reports is Magento's own setting: Stores &gt; Configuration &gt; Security &gt; Content Security Policy.]]></comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Add the Enabled Services to the Policy</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>No leaves Magento's policy exactly as the other modules define it.</comment>
+                </field>
+                <field id="inline_scripts" translate="label comment" type="select" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Inline Scripts</label>
+                    <source_model>SMCstylus\CspManager\Model\Config\Source\InlineScriptMode</source_model>
+                    <comment><![CDATA[Storefront pages whose policy has no 'unsafe-inline' (Magento's checkout). <strong>By hash:</strong> the scripts you approved in Inline Scripts run, new ones are listed there; injected code has another hash and stays blocked. <strong>Nonce:</strong> every inline script of the page runs, injected ones too - no list to keep, but the policy no longer guards against scripts written into the page.]]></comment>
+                </field>
+                <field id="compact_hosts" translate="label comment" type="select" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Leave Out Hosts Already Covered</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>A host that a wildcard of the same directive already allows (www.paypal.com next to *.paypal.com) is left out of the header. The policy allows the same; the header is shorter. Apache answers with an empty error page when a header passes about 8 KB, and the checkout carries the longest one.</comment>
+                </field>
+            </group>
+            <group id="reports" translate="label" sortOrder="20" showInDefault="1">
+                <label>Blocked by CSP</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Collect Reports from Browsers</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Storefront only. Browsers report what the policy blocked to this store; a report URI already set in Magento's own CSP settings is left in place.</comment>
+                </field>
+                <field id="retention_days" translate="label comment" type="text" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Keep Reports for (days)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>A daily cron job deletes the rows not seen for longer.</comment>
+                </field>
+                <field id="max_per_minute" translate="label comment" type="text" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Most Reports Recorded per Minute</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>The endpoint is public; the rest of a burst is dropped.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

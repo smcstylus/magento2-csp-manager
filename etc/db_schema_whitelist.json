@@ -1,0 +1,63 @@
+{
+    "smcstylus_csp_service": {
+        "column": {
+            "service_id": true,
+            "code": true,
+            "name": true,
+            "category": true,
+            "description": true,
+            "docs_url": true,
+            "note": true,
+            "hosts": true,
+            "default_hosts": true,
+            "is_preset": true,
+            "is_enabled": true,
+            "update_available": true,
+            "store_ids": true,
+            "areas": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_CSP_SERVICE_CODE": true
+        }
+    },
+    "smcstylus_csp_violation": {
+        "column": {
+            "violation_id": true,
+            "directive": true,
+            "blocked_host": true,
+            "blocked_uri": true,
+            "document_uri": true,
+            "store_id": true,
+            "hits": true,
+            "first_seen": true,
+            "last_seen": true
+        },
+        "index": {
+            "SMCSTYLUS_CSP_VIOLATION_LAST_SEEN": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_CSP_VIOLATION_DIRECTIVE_BLOCKED_HOST_STORE_ID": true
+        }
+    },
+    "smcstylus_csp_inline_script": {
+        "column": {
+            "script_id": true,
+            "hash": true,
+            "code": true,
+            "code_length": true,
+            "document_uri": true,
+            "store_id": true,
+            "is_approved": true,
+            "first_seen": true,
+            "last_seen": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_CSP_INLINE_SCRIPT_HASH": true
+        }
+    }
+}

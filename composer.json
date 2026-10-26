@@ -1,0 +1,76 @@
+{
+    "name": "smcstylus/module-csp-manager",
+    "description": "SMCstylus CSP Manager (Magento 2) – the hosts of the third-party services a store uses, added to Magento's Content Security Policy from the admin: a library of about 80 known services to tick and edit, per store view and area, plus a list of what browsers report as blocked, with one-click Allow.",
+    "type": "magento2-module",
+    "version": "1.2.0",
+    "license": "MIT",
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "magento/framework": "*",
+        "magento/module-csp": "*",
+        "smcstylus/module-main-core": ">=1.8.4"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "SMCstylus\\CspManager\\": ""
+        }
+    },
+    "authors": [
+        {
+            "name": "Mihai Calin Simion",
+            "email": "simion.mihai.calin@gmail.com",
+            "homepage": "https://smcstylus.com",
+            "role": "Lead Developer"
+        },
+        {
+            "name": "SMCstylus Dev Team",
+            "homepage": "https://www.smcstylus.com/",
+            "role": "Maintainer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/smcstylus/magento2-csp-manager/issues",
+        "source": "https://github.com/smcstylus/magento2-csp-manager"
+    },
+    "homepage": "https://github.com/smcstylus/magento2-csp-manager",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "map": [
+            [
+                "*",
+                "SMCstylus/CspManager"
+            ]
+        ],
+        "smcstylus": {
+            "urls": {
+                "repository": "https://github.com/smcstylus/magento2-csp-manager",
+                "docs": "https://github.com/smcstylus/magento2-csp-manager#readme",
+                "changelog": "https://github.com/smcstylus/magento2-csp-manager/blob/main/CHANGELOG.md"
+            },
+            "release_date": "2026-10-28",
+            "magento": {
+                "min": "2.4.6",
+                "maxTested": "2.4.6-p15"
+            },
+            "php": {
+                "min": "8.1",
+                "maxTested": "8.5"
+            },
+            "requires": [
+                "SMCstylus_MainCore>=1.8.4"
+            ],
+            "keywords": [
+                "magento2",
+                "csp",
+                "content-security-policy",
+                "whitelist",
+                "security",
+                "smcstylus"
+            ]
+        }
+    }
+}

@@ -1,0 +1,200 @@
+On this store,In diesem Shop
+What it does,Was es tut
+A library of services,Eine Bibliothek von Diensten
+"About 80 known services, from Google and Meta to Romanian couriers and payment processors, each with the hosts it needs. Tick to enable.","Rund 80 bekannte Dienste, von Google und Meta bis zu rumänischen Paketdiensten und Zahlungsanbietern, jeweils mit den benötigten Hosts. Zum Aktivieren anhaken."
+Editable,Bearbeitbar
+"Every host list can be changed, and restored to the library's. Library updates never overwrite an edited service.",Jede Hostliste kann geändert und auf die der Bibliothek zurückgesetzt werden. Bibliotheks-Updates überschreiben nie einen bearbeiteten Dienst.
+Per store view,Pro Store-Ansicht
+"A service can apply to some store views only, and to the storefront, the admin or both.","Ein Dienst kann nur für bestimmte Store-Ansichten gelten und für die Storefront, den Admin oder beides."
+Blocked by CSP,Von CSP blockiert
+"Browsers report what the policy blocks; the list shows each host with a count, and Allow adds it in one click.","Browser melden, was die Richtlinie blockiert; die Liste zeigt jeden Host mit einer Anzahl, und „Erlauben“ fügt ihn mit einem Klick hinzu."
+Never stricter,Nie strenger
+"Hosts are only added to directives the policy already has, so the module cannot block anything Magento allows.","Hosts werden nur zu Direktiven hinzugefügt, die die Richtlinie bereits enthält, daher kann das Modul nichts blockieren, was Magento erlaubt."
+Import what is there,Vorhandenes importieren
+Run bin/magento smc:csp:import <Module> for a module whose csp_whitelist.xml holds your own hosts; add --dry-run to see the result first.,"Führen Sie bin/magento smc:csp:import <Module> für ein Modul aus, dessen csp_whitelist.xml Ihre eigenen Hosts enthält; mit --dry-run sehen Sie das Ergebnis vorab."
+Tick the services you use,"Haken Sie die Dienste an, die Sie nutzen"
+SMCstylus Tools > CSP Manager > Services. Edit a service to limit it to some store views.,"SMCstylus Tools > CSP Manager > Dienste. Bearbeiten Sie einen Dienst, um ihn auf bestimmte Store-Ansichten zu beschränken."
+Watch Blocked by CSP,Behalten Sie „Von CSP blockiert“ im Blick
+"Browse the store, then allow the hosts that belong to services you use. Flush the page cache after each change.","Rufen Sie den Shop auf und erlauben Sie dann die Hosts, die zu Ihren Diensten gehören. Leeren Sie nach jeder Änderung den Seiten-Cache."
+%1 services enabled,%1 Dienste aktiviert
+Their hosts are added to the storefront and admin policies as each one is set.,"Ihre Hosts werden den Richtlinien von Storefront und Admin hinzugefügt, wie jeweils eingestellt."
+Storefront: report only,Storefront: nur melden
+The browser loads everything and only reports; nothing is blocked yet. Magento setting: Security > Content Security Policy.,Der Browser lädt alles und meldet nur; noch wird nichts blockiert. Magento-Einstellung: Sicherheit > Content Security Policy.
+Storefront: blocking,Storefront: blockieren
+What the policy does not allow is not loaded. Magento setting: Security > Content Security Policy.,"Was die Richtlinie nicht erlaubt, wird nicht geladen. Magento-Einstellung: Sicherheit > Content Security Policy."
+%1 hosts blocked in the last 24 hours,%1 Hosts in den letzten 24 Stunden blockiert
+See SMCstylus Tools > CSP Manager > Blocked by CSP.,Siehe SMCstylus Tools > CSP Manager > Von CSP blockiert.
+What CSP is and why scripts go missing,Was CSP ist und warum Skripte fehlen
+"Magento sends a Content Security Policy header with every page: for each kind of resource (scripts, styles, images, connections, frames, fonts...) it lists the hosts the browser may load from. Anything else the browser refuses. When the policy blocks instead of only reporting, a tag manager can load a cookie banner, an ad pixel or a chat widget that never runs, with nothing on the page to show it, only an error in the browser console.","Magento sendet mit jeder Seite einen Content-Security-Policy-Header: Für jede Art von Ressource (Skripte, Stile, Bilder, Verbindungen, Frames, Schriften...) listet er die Hosts auf, von denen der Browser laden darf. Alles andere verweigert der Browser. Wenn die Richtlinie blockiert, statt nur zu melden, kann ein Tag-Manager ein Cookie-Banner, ein Werbepixel oder ein Chat-Widget laden, das nie ausgeführt wird – ohne Hinweis auf der Seite, nur mit einem Fehler in der Browserkonsole."
+"Modules declare the hosts they need in etc/csp_whitelist.xml. Hosts a shop adds itself often end up in some other module's file, where that module's next update removes them. CSP Manager keeps them in the database instead, as services you tick and edit in the admin.","Module deklarieren die benötigten Hosts in etc/csp_whitelist.xml. Hosts, die ein Shop selbst hinzufügt, landen oft in der Datei eines anderen Moduls, wo das nächste Update dieses Moduls sie entfernt. CSP Manager speichert sie stattdessen in der Datenbank, als Dienste, die Sie im Admin anhaken und bearbeiten."
+Services,Dienste
+"SMCstylus Tools > CSP Manager > Services lists the library: tags and analytics, cookie consent, advertising pixels, reviews, chat, payments, Romanian couriers, maps and fonts, CDNs, captcha, email marketing, search. Each service holds the hosts its vendor documents, each with the directives it is needed in, and a link to the vendor's page.","SMCstylus Tools > CSP Manager > Dienste zeigt die Bibliothek: Tags und Analytics, Cookie-Einwilligung, Werbepixel, Bewertungen, Chat, Zahlungen, rumänische Paketdienste, Karten und Schriften, CDNs, Captcha, E-Mail-Marketing, Suche. Jeder Dienst enthält die vom Anbieter dokumentierten Hosts, jeweils mit den Direktiven, in denen sie benötigt werden, und einen Link zur Seite des Anbieters."
+"Enable or disable services from the grid, one by one or in bulk.","Aktivieren oder deaktivieren Sie Dienste im Raster, einzeln oder gesammelt."
+"Edit a service to change its hosts: one line per host, followed by the directives it is allowed in, e.g. ""*.example.com script-src img-src connect-src"".","Bearbeiten Sie einen Dienst, um seine Hosts zu ändern: eine Zeile pro Host, gefolgt von den Direktiven, in denen er erlaubt ist, z. B. „*.example.com script-src img-src connect-src“."
+"Limit a service to some store views (a Romanian payment processor on the Romanian store only), and choose the storefront, the admin or both.","Beschränken Sie einen Dienst auf bestimmte Store-Ansichten (einen rumänischen Zahlungsanbieter nur im rumänischen Shop) und wählen Sie Storefront, Admin oder beides."
+"Add Custom Service for anything the library does not have, such as your own tracking subdomain.","Mit „Eigenen Dienst hinzufügen“ ergänzen Sie alles, was die Bibliothek nicht enthält, etwa Ihre eigene Tracking-Subdomain."
+"Hosts are only ever added to directives the policy already has. A directive Magento does not set restricts nothing, and adding one with these hosts alone would block everything else; so the module can never make the policy stricter.","Hosts werden immer nur zu Direktiven hinzugefügt, die die Richtlinie bereits enthält. Eine Direktive, die Magento nicht setzt, schränkt nichts ein, und sie nur mit diesen Hosts hinzuzufügen, würde alles andere blockieren; daher kann das Modul die Richtlinie nie strenger machen."
+Library updates,Bibliotheks-Updates
+"The library ships with the module and is read again on every setup:upgrade. New services appear disabled. A service you never edited takes the library's new hosts by itself. A service you edited keeps your hosts and shows ""Library Update: Available""; its edit page lists the library's hosts, and ""Apply the Library Update"" takes them. ""Restore the Library Hosts"" undoes your edits at any time.","Die Bibliothek wird mit dem Modul ausgeliefert und bei jedem setup:upgrade neu eingelesen. Neue Dienste erscheinen deaktiviert. Ein nie bearbeiteter Dienst übernimmt die neuen Hosts der Bibliothek automatisch. Ein bearbeiteter Dienst behält Ihre Hosts und zeigt „Bibliotheks-Update: Verfügbar“; seine Bearbeitungsseite listet die Hosts der Bibliothek auf, und „Bibliotheks-Update übernehmen“ übernimmt sie. „Bibliothekshosts wiederherstellen“ macht Ihre Änderungen jederzeit rückgängig."
+"When collecting is on, the storefront policy asks browsers to report what it blocks to this store (smccspmanager/report/index). Each report becomes one row per directive, blocked host and store view, with a count and the last page it happened on. Select rows and choose Allow to add the hosts, each in its directive, to the custom service ""Allowed from reports"".","Wenn das Sammeln aktiv ist, bittet die Storefront-Richtlinie die Browser, Blockiertes an diesen Shop zu melden (smccspmanager/report/index). Jeder Bericht wird zu einer Zeile pro Direktive, blockiertem Host und Store-Ansicht, mit einer Anzahl und der letzten Seite, auf der es auftrat. Wählen Sie Zeilen aus und dann „Erlauben“, um die Hosts, jeweils in ihrer Direktive, dem eigenen Dienst „Aus Berichten erlaubt“ hinzuzufügen."
+"Inline code, eval and browser extensions are not recorded: they are not hosts to allow.","Inline-Code, eval und Browsererweiterungen werden nicht erfasst: Es sind keine Hosts, die man erlauben könnte."
+"Query strings are cut from every URL, so no visitor data is stored.","Query-Strings werden aus jeder URL entfernt, daher werden keine Besucherdaten gespeichert."
+"Bodies over 1 MB are ignored; reports repeated in one batch become one row with their count, and only so many rows are recorded per minute (setting).","Inhalte über 1 MB werden ignoriert; in einem Stapel wiederholte Berichte werden zu einer Zeile mit ihrer Anzahl, und pro Minute wird nur eine begrenzte Zahl von Zeilen erfasst (Einstellung)."
+A daily cron job deletes rows not seen within the retention period.,"Ein täglicher Cronjob löscht Zeilen, die innerhalb der Aufbewahrungsfrist nicht mehr aufgetreten sind."
+A report URI set in Magento's own CSP settings wins; the module then adds none.,Eine in den CSP-Einstellungen von Magento gesetzte Report-URI hat Vorrang; das Modul fügt dann keine hinzu.
+"Allow only hosts you recognise. A blocked host can also be a script injected into the store, which is exactly what the policy is for.","Erlauben Sie nur Hosts, die Sie kennen. Ein blockierter Host kann auch ein in den Shop eingeschleustes Skript sein – genau dafür ist die Richtlinie da."
+Importing a csp_whitelist.xml,Eine csp_whitelist.xml importieren
+"The import reads the module's etc/csp_whitelist.xml, enables every library service whose hosts are all listed there, and puts the remaining hosts into one custom service, ""Imported from <module>"". The file is not changed; once the import is checked, it can go back to the module's original.","Der Import liest die etc/csp_whitelist.xml des Moduls, aktiviert jeden Bibliotheksdienst, dessen Hosts alle dort aufgeführt sind, und legt die übrigen Hosts in einem eigenen Dienst „Importiert aus <module>“ ab. Die Datei wird nicht verändert; nach Prüfung des Imports kann sie auf das Original des Moduls zurückgesetzt werden."
+When a change takes effect,Wann eine Änderung wirksam wird
+"Saving a service clears the module's own cache at once. Pages already in the full page cache (or Varnish) still carry the old policy header, so Magento marks the page cache as invalid: flush it from System > Cache Management.","Das Speichern eines Dienstes leert sofort den eigenen Cache des Moduls. Seiten, die bereits im Full Page Cache (oder in Varnish) liegen, tragen noch den alten Richtlinien-Header, daher markiert Magento den Seiten-Cache als ungültig: Leeren Sie ihn unter System > Cache-Verwaltung."
+Troubleshooting,Fehlerbehebung
+Symptom,Symptom
+Cause and fix,Ursache und Lösung
+A host is enabled but still blocked,"Ein Host ist aktiviert, wird aber weiterhin blockiert"
+The page comes from the page cache with the old header: flush it. Otherwise check the directive: a script loaded by another script may also need connect-src or img-src for its requests.,Die Seite kommt aus dem Seiten-Cache mit dem alten Header: Leeren Sie ihn. Andernfalls prüfen Sie die Direktive: Ein von einem anderen Skript geladenes Skript braucht für seine Anfragen eventuell auch connect-src oder img-src.
+Nothing appears under Blocked by CSP,Unter „Von CSP blockiert“ erscheint nichts
+"Collecting is off, Magento's CSP settings already name a report URI, or the browser has nothing to report.","Das Sammeln ist deaktiviert, die CSP-Einstellungen von Magento nennen bereits eine Report-URI, oder der Browser hat nichts zu melden."
+"Google requests to google.ro, google.fr... are blocked","Google-Anfragen an google.ro, google.fr... werden blockiert"
+"Google beacons to the country domain of the visitor. Add the domains of the countries you sell to, in img-src and connect-src.","Google sendet Beacons an die Länderdomain des Besuchers. Fügen Sie die Domains der Länder, in die Sie verkaufen, in img-src und connect-src hinzu."
+CSP Services,CSP-Dienste
+Add Custom Service,Eigenen Dienst hinzufügen
+Save Service,Dienst speichern
+Save and Continue Edit,Speichern und weiter bearbeiten
+Apply the Library Update,Bibliotheks-Update übernehmen
+Restore the Library Hosts,Bibliothekshosts wiederherstellen
+Replace the hosts of this service with the library's?,Die Hosts dieses Dienstes durch die der Bibliothek ersetzen?
+New Service,Neuer Dienst
+Service,Dienst
+Vendor documentation,Anbieterdokumentation
+Note,Hinweis
+Library Update,Bibliotheks-Update
+"The library now lists other hosts for this service. Your edited hosts are kept; ""Apply the Library Update"" replaces them. The library lists:",Die Bibliothek listet für diesen Dienst inzwischen andere Hosts auf. Ihre bearbeiteten Hosts bleiben erhalten; „Bibliotheks-Update übernehmen“ ersetzt sie. Die Bibliothek listet:
+Name,Name
+Category,Kategorie
+Description,Beschreibung
+Documentation Link,Dokumentationslink
+Status,Status
+Enabled,Aktiviert
+Disabled,Deaktiviert
+Hosts,Hosts
+Allowed Hosts,Erlaubte Hosts
+Where It Applies,Geltungsbereich
+Store Views,Store-Ansichten
+None selected: every store view.,Keine ausgewählt: alle Store-Ansichten.
+Areas,Bereiche
+Storefront,Storefront
+Admin,Admin
+"One host per line, then the directives it is allowed in, e.g. ""*.example.com script-src img-src connect-src"". Directives: %1. Lines starting with # are ignored.","Ein Host pro Zeile, dann die Direktiven, in denen er erlaubt ist, z. B. „*.example.com script-src img-src connect-src“. Direktiven: %1. Zeilen, die mit # beginnen, werden ignoriert."
+Source,Quelle
+Library,Bibliothek
+Custom,Eigener
+Available,Verfügbar
+No,Nein
+Edited,Bearbeitet
+Yes,Ja
+Enable,Aktivieren
+Disable,Deaktivieren
+Delete (custom services only),Löschen (nur eigene Dienste)
+Delete the selected custom services?,Die ausgewählten eigenen Dienste löschen?
+none,keine
++ %1 more,+ %1 weitere
+All,Alle
+Admin only,Nur Admin
+Last Seen,Zuletzt gesehen
+Blocked Host,Blockierter Host
+Directive,Direktive
+Reports,Berichte
+Last Blocked URL,Zuletzt blockierte URL
+On Page,Auf Seite
+Store View,Store-Ansicht
+First Seen,Zuerst gesehen
+"Allow (add to ""Allowed from reports"")",Erlauben (zu „Aus Berichten erlaubt“ hinzufügen)
+Allow the selected hosts in their directive?,Die ausgewählten Hosts in ihrer Direktive erlauben?
+Delete,Löschen
+SMCstylus CSP Manager - About,SMCstylus CSP Manager - Info
+SMCstylus CSP Manager - Help,SMCstylus CSP Manager - Hilfe
+This service no longer exists.,Dieser Dienst existiert nicht mehr.
+A library service cannot be deleted; disable it instead.,Ein Bibliotheksdienst kann nicht gelöscht werden; deaktivieren Sie ihn stattdessen.
+"""%1"" has been deleted.",„%1“ wurde gelöscht.
+%1 service(s) deleted.,%1 Dienst(e) gelöscht.
+%1 library service(s) were kept: they can only be disabled.,%1 Bibliotheksdienst(e) wurden beibehalten: sie können nur deaktiviert werden.
+%1 service(s) updated.,%1 Dienst(e) aktualisiert.
+%1 service(s) have no hosts and were left disabled.,%1 Dienst(e) haben keine Hosts und bleiben deaktiviert.
+Only a library service has library hosts to go back to.,"Nur ein Bibliotheksdienst hat Bibliothekshosts, zu denen er zurückkehren kann."
+"""%1"" lists the library's hosts again.",„%1“ listet wieder die Hosts der Bibliothek auf.
+Give the service a name of at most %1 characters.,Geben Sie dem Dienst einen Namen mit höchstens %1 Zeichen.
+An enabled service needs at least one host.,Ein aktivierter Dienst benötigt mindestens einen Host.
+"""%1"" has been saved.",„%1“ wurde gespeichert.
+The service could not be saved. The error was written to the module log.,Der Dienst konnte nicht gespeichert werden. Der Fehler wurde in das Modul-Log geschrieben.
+The documentation link must start with http:// or https://.,Der Dokumentationslink muss mit http:// oder https:// beginnen.
+Allowed from reports,Aus Berichten erlaubt
+Hosts allowed from the Blocked by CSP list.,"Hosts, die aus der Liste „Von CSP blockiert“ erlaubt wurden."
+"%1 host(s) added to ""%2"". Flush the page cache so cached pages get the new policy.","%1 Host(s) zu „%2“ hinzugefügt. Leeren Sie den Seiten-Cache, damit zwischengespeicherte Seiten die neue Richtlinie erhalten."
+%1 row(s) deleted.,%1 Zeile(n) gelöscht.
+A service may list at most %1 hosts.,Ein Dienst darf höchstens %1 Hosts enthalten.
+"Line %1: ""%2"" is not a host source.",Zeile %1: „%2“ ist keine Host-Quelle.
+"Line %1: unknown directive ""%2"".",Zeile %1: unbekannte Direktive „%2“.
+Line %1: name at least one directive after the host.,Zeile %1: Geben Sie nach dem Host mindestens eine Direktive an.
+Module %1 is not installed.,Modul %1 ist nicht installiert.
+%1 has no readable etc/csp_whitelist.xml.,%1 hat keine lesbare etc/csp_whitelist.xml.
+Imported from %1,Importiert aus %1
+Hosts from %1/etc/csp_whitelist.xml that no library service covers.,"Hosts aus %1/etc/csp_whitelist.xml, die kein Bibliotheksdienst abdeckt."
+Tags and analytics,Tags und Analytics
+Cookie consent,Cookie-Einwilligung
+Advertising and pixels,Werbung und Pixel
+Ad fraud protection,Schutz vor Werbebetrug
+Reviews and trust,Bewertungen und Vertrauen
+Chat and support,Chat und Support
+Payments,Zahlungen
+Shipping,Versand
+"Maps, video and fonts","Karten, Video und Schriften"
+CDNs,CDNs
+Captcha,Captcha
+Email marketing,E-Mail-Marketing
+Search and recommendations,Suche und Empfehlungen
+Other,Sonstiges
+SMCstylus Modules,SMCstylus Modules
+CSP Manager,CSP Manager
+Configuration,Konfiguration
+Help,Hilfe
+About Page,Info-Seite
+About,Info
+General,Allgemein
+Whether the policy blocks or only reports is Magento's own setting: Stores &gt; Configuration &gt; Security &gt; Content Security Policy.,"Ob die Richtlinie blockiert oder nur meldet, ist eine Einstellung von Magento selbst: Stores &gt; Konfiguration &gt; Sicherheit &gt; Content Security Policy."
+Add the Enabled Services to the Policy,Aktivierte Dienste zur Richtlinie hinzufügen
+No leaves Magento's policy exactly as the other modules define it.,"„Nein“ belässt die Richtlinie von Magento genau so, wie die anderen Module sie definieren."
+Collect Reports from Browsers,Berichte von Browsern sammeln
+Storefront only. Browsers report what the policy blocked to this store; a report URI already set in Magento's own CSP settings is left in place.,"Nur Storefront. Browser melden diesem Shop, was die Richtlinie blockiert hat; eine bereits in den CSP-Einstellungen von Magento gesetzte Report-URI bleibt erhalten."
+Keep Reports for (days),Berichte aufbewahren (Tage)
+A daily cron job deletes the rows not seen for longer.,"Ein täglicher Cronjob löscht die Zeilen, die länger nicht aufgetreten sind."
+Most Reports Recorded per Minute,Maximal erfasste Berichte pro Minute
+The endpoint is public; the rest of a burst is dropped.,Der Endpunkt ist öffentlich; der Rest eines Ansturms wird verworfen.
+SMCstylus CSP Manager,SMCstylus CSP Manager
+"CSP Manager","CSP Manager"
+Leave Out Hosts Already Covered,Bereits abgedeckte Hosts weglassen
+"A host that a wildcard of the same directive already allows (www.paypal.com next to *.paypal.com) is left out of the header. The policy allows the same; the header is shorter. Apache answers with an empty error page when a header passes about 8 KB, and the checkout carries the longest one.","Ein Host, den ein Platzhalter derselben Direktive bereits erlaubt (www.paypal.com neben *.paypal.com), wird aus dem Header weggelassen. Die Richtlinie erlaubt dasselbe; der Header wird kürzer. Apache antwortet mit einer leeren Fehlerseite, wenn ein Header etwa 8 KB überschreitet, und der Checkout trägt den längsten."
+Inline Scripts,Inline-Skripte
+Waiting,Wartend
+Approved,Freigegeben
+Code,Code
+Bytes,Bytes
+First Page,Erste Seite
+Hash (SHA-256),Hash (SHA-256)
+Approve,Freigeben
+Revoke Approval,Freigabe entziehen
+Allow the selected scripts on every page that contains exactly this code?,"Die ausgewählten Skripte auf jeder Seite erlauben, die genau diesen Code enthält?"
+%1 script(s) approved. Flush the page cache so cached pages get the new policy.,"%1 Skript(e) freigegeben. Leeren Sie den Seitencache, damit gecachte Seiten die neue Richtlinie erhalten."
+%1 script(s) no longer approved. Flush the page cache so cached pages get the new policy.,"%1 Skript(e) nicht mehr freigegeben. Leeren Sie den Seitencache, damit gecachte Seiten die neue Richtlinie erhalten."
+Inline scripts on strict pages,Inline-Skripte auf strengen Seiten
+"The hash covers the exact code: change one character in the template and the script is listed again, waiting.","Der Hash deckt den exakten Code ab: ändern Sie ein Zeichen im Template, erscheint das Skript wieder wartend in der Liste."
+Pages that allow 'unsafe-inline' are not touched; hashes there would turn 'unsafe-inline' off in the browser.,"Seiten, die 'unsafe-inline' erlauben, bleiben unberührt; Hashes würden dort 'unsafe-inline' im Browser abschalten."
+Scripts still waiting after the retention period are deleted by the daily cron job; approved ones stay.,Nach Ablauf der Aufbewahrungsfrist noch wartende Skripte löscht der tägliche Cronjob; freigegebene bleiben.
+Approve only code you recognise from your theme and modules. A script you do not know may have been injected into the store; approving it lets it run.,"Geben Sie nur Code frei, den Sie aus Theme und Modulen kennen. Ein unbekanntes Skript kann in den Shop eingeschleust worden sein; die Freigabe lässt es laufen."
+The checkout shows an empty error page (ERR_INVALID_RESPONSE),Der Checkout zeigt eine leere Fehlerseite (ERR_INVALID_RESPONSE)
+"The CSP header passed about 8 KB, which Apache refuses from PHP-FPM. Keep ""Leave Out Hosts Already Covered"" on and disable the services the store no longer uses.","Der CSP-Header hat etwa 8 KB überschritten, was Apache von PHP-FPM ablehnt. Lassen Sie „Bereits abgedeckte Hosts weglassen“ aktiv und deaktivieren Sie Dienste, die der Shop nicht mehr nutzt."
+"Approved Scripts, by Hash (recommended)","Freigegebene Skripte, per Hash (empfohlen)"
+"Every Inline Script, with a Nonce (weaker)","Jedes Inline-Skript, mit Nonce (schwächer)"
+Off,Aus
+"Storefront pages whose policy has no 'unsafe-inline' (Magento's checkout). <strong>By hash:</strong> the scripts you approved in Inline Scripts run, new ones are listed there; injected code has another hash and stays blocked. <strong>Nonce:</strong> every inline script of the page runs, injected ones too - no list to keep, but the policy no longer guards against scripts written into the page.","Shopseiten, deren Richtlinie kein 'unsafe-inline' hat (der Magento-Checkout). <strong>Per Hash:</strong> die unter Inline-Skripte freigegebenen Skripte laufen, neue erscheinen dort; eingeschleuster Code hat einen anderen Hash und bleibt blockiert. <strong>Nonce:</strong> jedes Inline-Skript der Seite läuft, auch eingeschleuste - keine Liste zu pflegen, aber die Richtlinie schützt nicht mehr vor in die Seite geschriebenen Skripten."
+"Magento's checkout has no 'unsafe-inline' in script-src since 2.4.6-p4 (PCI DSS 4.0), so the browser runs only the inline scripts the header names. Scripts written by Magento carry a nonce; the theme's and other modules' scripts do not, and are blocked. With the setting Inline Scripts on ""Approved Scripts, by Hash"" (the default), such a page lists its unknown inline scripts under SMCstylus Tools > CSP Manager > Inline Scripts, with their code and the page they came from. Approve the ones you recognise: the header then names the hash of their code on every page that contains them.","Der Magento-Checkout hat seit 2.4.6-p4 (PCI DSS 4.0) kein 'unsafe-inline' mehr in script-src, der Browser führt also nur die im Header genannten Inline-Skripte aus. Von Magento geschriebene Skripte tragen eine Nonce; die des Themes und anderer Module nicht, sie werden blockiert. Mit der Einstellung Inline-Skripte auf „Freigegebene Skripte, per Hash“ (Standard) listet eine solche Seite ihre unbekannten Inline-Skripte unter SMCstylus Tools > CSP Manager > Inline-Skripte auf, mit Code und Herkunftsseite. Geben Sie die frei, die Sie kennen: der Header nennt dann den Hash ihres Codes auf jeder Seite, die sie enthält."
+"""Every Inline Script, with a Nonce"" needs no list: every inline script of the page runs. It also runs a script injected into the page, so keep it for scripts whose code changes on every request.","„Jedes Inline-Skript, mit Nonce“ braucht keine Liste: jedes Inline-Skript der Seite läuft. Auch ein eingeschleustes Skript läuft; verwenden Sie es für Skripte, deren Code sich bei jeder Anfrage ändert."

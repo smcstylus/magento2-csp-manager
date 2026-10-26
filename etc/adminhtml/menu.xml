@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CspManager – Admin Menu Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-csp-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_CspManager::section" title="CSP Manager" module="SMCstylus_CspManager"
+             parent="SMCstylus_MainCore::root" sortOrder="220" resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_CspManager::services" title="Services" module="SMCstylus_CspManager"
+             parent="SMCstylus_CspManager::section" action="smccspmanager/service/index" sortOrder="221"
+             resource="SMCstylus_CspManager::services"/>
+        <add id="SMCstylus_CspManager::violations" title="Blocked by CSP" module="SMCstylus_CspManager"
+             parent="SMCstylus_CspManager::section" action="smccspmanager/violation/index" sortOrder="222"
+             resource="SMCstylus_CspManager::violations"/>
+        <add id="SMCstylus_CspManager::inline_scripts" title="Inline Scripts" module="SMCstylus_CspManager"
+             parent="SMCstylus_CspManager::section" action="smccspmanager/inlinescript/index" sortOrder="223"
+             resource="SMCstylus_CspManager::inline_scripts"/>
+        <add id="SMCstylus_CspManager::config" title="Configuration" module="SMCstylus_CspManager"
+             parent="SMCstylus_CspManager::section" action="adminhtml/system_config/edit/section/smc_csp_manager"
+             sortOrder="224" resource="SMCstylus_CspManager::config"/>
+        <add id="SMCstylus_CspManager::help" title="Help" module="SMCstylus_CspManager"
+             parent="SMCstylus_CspManager::section" action="smccspmanager/help/index" sortOrder="225"
+             resource="SMCstylus_CspManager::help"/>
+        <add id="SMCstylus_CspManager::about" title="About" module="SMCstylus_CspManager"
+             parent="SMCstylus_CspManager::section" action="smccspmanager/about/index" sortOrder="226"
+             resource="SMCstylus_CspManager::about"/>
+    </menu>
+</config>
