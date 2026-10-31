@@ -149,12 +149,14 @@ pages carry the old policy header.
 
 ## Links
 
-- [Repository](https://github.com/smcstylus/magento2-csp-manager)
-- [Documentation](https://github.com/smcstylus/magento2-csp-manager#readme)
-- [Changelog](https://github.com/smcstylus/magento2-csp-manager/blob/main/CHANGELOG.md)
+- Repository: <https://github.com/smcstylus/magento2-csp-manager>
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+- Issues: <https://github.com/smcstylus/magento2-csp-manager/issues>
 
 ## License
 
-[MIT](LICENSE) © Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
+MIT. See [LICENSE](LICENSE).
 
 Vendor names belong to their owners; the library only lists the hosts their documentation names.
+
+© Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
