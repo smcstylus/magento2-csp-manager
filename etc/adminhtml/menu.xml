@@ -23,7 +23,7 @@
         <add id="SMCstylus_CspManager::inline_scripts" title="Inline Scripts" module="SMCstylus_CspManager"
              parent="SMCstylus_CspManager::section" action="smccspmanager/inlinescript/index" sortOrder="223"
              resource="SMCstylus_CspManager::inline_scripts"/>
-        <add id="SMCstylus_CspManager::config" title="Configuration" module="SMCstylus_CspManager"
+        <add id="SMCstylus_CspManager::config" title="Settings" module="SMCstylus_CspManager"
              parent="SMCstylus_CspManager::section" action="adminhtml/system_config/edit/section/smc_csp_manager"
              sortOrder="224" resource="SMCstylus_CspManager::config"/>
         <add id="SMCstylus_CspManager::help" title="Help" module="SMCstylus_CspManager"

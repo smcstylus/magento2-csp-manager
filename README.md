@@ -123,7 +123,7 @@ past about 8 KB, and the checkout carries the longest one.
 
 - Magento Open Source / Adobe Commerce 2.4.6 or later, with `Magento_Csp`
 - PHP 8.1 – 8.5
-- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) >= 1.8.4
+- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.30.5 or later
 
 ## Install
 
