@@ -135,6 +135,8 @@ bin/magento setup:di:compile   # production mode
 bin/magento cache:flush
 ```
 
+**Update:** `composer update smcstylus/module-csp-manager`, then `bin/magento setup:upgrade`, `setup:di:compile` (production mode) and `cache:flush`.
+
 Then **SMCstylus Tools → CSP Manager → Services**: tick the services you use. If your own hosts
 live in another module's whitelist, import them first:
 
