@@ -152,6 +152,7 @@ pages carry the old policy header.
 - Repository: <https://github.com/smcstylus/magento2-csp-manager>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Issues: <https://github.com/smcstylus/magento2-csp-manager/issues>
+- Packagist: <https://packagist.org/packages/smcstylus/module-csp-manager>
 
 ## License
 
